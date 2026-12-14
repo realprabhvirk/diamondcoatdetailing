@@ -2,12 +2,12 @@
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>Car Detailing by Hand in Victoria Point | Diamond Coat Detailing</title>
   <meta name="description" content="Car detailing by hand from Jack in Victoria Point. Drop your car off at his place or he comes to your driveway anywhere in the Redlands. Text a photo for a price.">
   <link rel="canonical" href="https://diamondcoatdetailing.pages.dev/">
-  <meta name="theme-color" content="#0C1828">
+  <meta name="theme-color" content="#0F1114">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Diamond Coat Detailing">
   <meta property="og:title" content="Car detailing by hand in Victoria Point | Diamond Coat Detailing">
@@ -57,7 +57,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="nav-shell">
       <a class="brand" href="index.html">
         <picture>
           <source srcset="images/mark.webp" type="image/webp">
@@ -71,31 +71,46 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="#how">How booking works</a></li>
+          <li><a href="#how">How it works</a></li>
           <li><a href="#where">Drop-off or mobile</a></li>
         </ul>
       </nav>
       <div class="header-contact">
         <a class="header-phone" href="tel:+61480253451">0480 253 451</a>
-        <a class="btn btn-facet btn-sm" href="sms:+61480253451">Text Jack</a>
+        <a class="btn btn-light btn-sm" href="sms:+61480253451" data-magnetic>Text Jack</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero on-navy" aria-labelledby="hero-title">
+    <section class="hero on-ink" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow">Victoria Point and the Redlands</p>
-          <h1 id="hero-title">Car detailing by hand, in Victoria Point or your driveway.</h1>
-          <p class="lede">It's just Jack. He does every car himself. Drop it at his place, or he brings the gear to you anywhere in the Redlands.</p>
-          <div class="actions">
-            <a class="btn btn-facet" href="sms:+61480253451">Text Jack a photo</a>
-            <a class="btn btn-ghost" href="tel:+61480253451">Call 0480 253 451</a>
+          <p class="eyebrow" data-hero>Victoria Point and the Redlands</p>
+          <h1 id="hero-title" data-hero>Car detailing <span class="shine">by hand</span>, in Victoria Point or your driveway.</h1>
+          <p class="lede" data-hero>It's just Jack. He does every car himself. Drop it at his place, or he brings the gear to you anywhere in the Redlands.</p>
+          <div class="actions" data-hero>
+            <a class="btn btn-light btn-sheen" href="sms:+61480253451" data-magnetic>Text Jack a photo <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span></a>
+            <a class="btn btn-glass" href="tel:+61480253451" data-magnetic>Call 0480 253 451</a>
           </div>
-          <p class="hero-note">On a computer? Text 0480 253 451 from your phone. <a href="https://www.google.com/maps/search/?api=1&amp;query=Diamond+Coat+Detailing+Victoria+Point+QLD">5.0 on Google from 6 reviews</a></p>
+          <p class="hero-note" data-hero>On a computer? Text 0480 253 451 from your phone.</p>
         </div>
+        <ul class="stats" role="list">
+          <li class="stat glass-dark" data-hero>
+            <strong><svg viewBox="0 0 20 15" aria-hidden="true"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg><span class="count" data-count="5.0" data-decimals="1">5.0</span></strong>
+            <span>on Google, from <a href="https://www.google.com/maps/search/?api=1&amp;query=Diamond+Coat+Detailing+Victoria+Point+QLD">6 reviews</a></span>
+          </li>
+          <li class="stat glass-dark" data-hero>
+            <strong>By hand</strong>
+            <span>Every car, done by Jack</span>
+          </li>
+          <li class="stat glass-dark" data-hero>
+            <strong>Mobile</strong>
+            <span>Or drop it off at Jack's</span>
+          </li>
+        </ul>
       </div>
       <svg class="gem" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
         <defs>
@@ -130,81 +145,157 @@
       </svg>
     </section>
 
-    <section class="section on-paint how" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 id="how-title">How booking works</h2>
+    <section class="section on-paint" id="how" aria-labelledby="how-title">
+      <div class="wrap process">
+        <div class="process__intro" data-in>
+          <h2 id="how-title" class="split-words">Booked by text, not a form.</h2>
           <p>No forms and no booking app. It's a text conversation with the bloke who'll be doing the job.</p>
+          <a class="btn btn-dark" href="sms:+61480253451" data-magnetic>Text Jack a photo <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span></a>
         </div>
-        <ol class="steps" role="list">
-          <li class="step" data-reveal>
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Text Jack a photo</h3>
-            <p>A couple of shots of the car, plus the make and model. If it's the inside that needs work, photograph the inside.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>He tells you what it needs and what it costs</h3>
-            <p>A straight answer and a price. If it's a job he doesn't do, he'll say so.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Drop it off, or he comes to you</h3>
-            <p>Pick a day. Leave the car at his place in Victoria Point, or he turns up at your driveway.</p>
-          </li>
-        </ol>
+        <div class="steps-wrap" data-in>
+          <span class="steps__rail" aria-hidden="true"><span class="steps__fill"></span></span>
+          <ol class="steps" role="list">
+            <li>
+              <span class="steps__num" aria-hidden="true">1</span>
+              <h3>Text Jack a photo</h3>
+              <p>A couple of shots of the car, plus the make and model. If it's the inside that needs work, photograph the inside.</p>
+            </li>
+            <li>
+              <span class="steps__num" aria-hidden="true">2</span>
+              <h3>He tells you what it needs and what it costs</h3>
+              <p>A straight answer and a price for your car. If it's a job he doesn't do, he'll say so.</p>
+            </li>
+            <li>
+              <span class="steps__num" aria-hidden="true">3</span>
+              <h3>Drop it off, or he comes to you</h3>
+              <p>Pick a day. Leave the car at his place in Victoria Point, or he turns up at your driveway.</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <section class="section on-navy" id="services" aria-labelledby="services-title">
+    <section class="kin on-ink" aria-labelledby="kin-title">
+      <h2 id="kin-title" class="visually-hidden">What Jack does</h2>
+      <ul class="visually-hidden">
+        <li>Interiors</li>
+        <li>Shampoo</li>
+        <li>Hand wax</li>
+        <li>Clay bar</li>
+        <li>Cut and polish</li>
+        <li>Full details</li>
+      </ul>
+      <div class="kin__rows" aria-hidden="true">
+        <div class="kin__row" data-kin="-1">
+          <span class="kin__word">Interiors</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word kin__word--outline">Hand wax</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word">Clay bar</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word kin__word--outline">Cut &amp; polish</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word">Shampoo</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word kin__word--outline">Full details</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word">Interiors</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word kin__word--outline">Hand wax</span>
+        </div>
+        <div class="kin__row kin__row--b" data-kin="1">
+          <span class="kin__word kin__word--outline">Clay bar</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word">Full details</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word kin__word--outline">Shampoo</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word">Cut &amp; polish</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word kin__word--outline">Interiors</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word">Hand wax</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word kin__word--outline">Clay bar</span><img class="kin__mark" src="images/mark.png" width="168" height="124" alt="">
+          <span class="kin__word">Full details</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section on-paint" id="services" aria-labelledby="services-title">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 id="services-title">What Jack does</h2>
-          <p>Six jobs, all done by hand. Not sure which one you need? Send a photo and ask.</p>
+        <div class="section-head" data-in>
+          <h2 id="services-title" class="split-words">Six jobs, all by hand.</h2>
+          <p>Not sure which one you need? Send Jack a photo and ask.</p>
         </div>
-        <div class="svc-layout">
-          <div class="svc-feature" data-reveal>
-            <p class="eyebrow">The whole car</p>
-            <h3>Full detail, inside and out</h3>
-            <p>The interior detail and the hand wash and wax in one go. Seats shampooed where they need it. If the paint calls for it, Jack adds a clay bar or a polish.</p>
-            <p>The one to get when the family car hasn't had any love in a while, or it's about to go up for sale.</p>
-            <a class="btn btn-facet" href="services.html#full-detail">What's in a full detail</a>
-          </div>
-          <ul class="svc-list" data-reveal>
-            <li class="svc-item">
-              <h3><a href="services.html#interior">Interior detail</a></h3>
+        <ul class="cards" role="list">
+          <li class="cards__item cards__item--feature" data-card>
+            <article class="card card--dark">
+              <div class="card__body">
+                <p class="tag">The whole car</p>
+                <h3 class="card__title"><a class="card__link" href="services.html#full-detail">Full detail, inside and out</a></h3>
+                <p>The interior detail and the hand wash and wax in one go, with a shampoo where the seats need it. If the paint calls for it, Jack adds a clay bar or a polish.</p>
+                <p class="card__more">The one for the family car that hasn't had any love in a while.</p>
+              </div>
+              <svg class="card__gem" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
+                <g class="edge-soft">
+                  <polygon class="t2" points="117,0 0,115 142,115"/>
+                  <polygon class="t3" points="117,0 142,115 201,0"/>
+                  <polygon class="t4" points="201,0 142,115 285,115"/>
+                  <polygon class="t1" points="201,0 285,115 370,0"/>
+                  <polygon class="t3" points="370,0 285,115 428,115"/>
+                  <polygon class="t5" points="370,0 428,115 454,0"/>
+                  <polygon class="t4" points="454,0 428,115 570,115"/>
+                  <polygon class="t2" points="0,115 142,115 285,415"/>
+                  <polygon class="t4" points="142,115 285,115 285,415"/>
+                  <polygon class="t5" points="285,115 428,115 285,415"/>
+                  <polygon class="t6" points="428,115 570,115 285,415"/>
+                </g>
+              </svg>
+              <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
+            </article>
+          </li>
+          <li class="cards__item" data-card>
+            <article class="card">
+              <p class="tag">Inside</p>
+              <h3 class="card__title"><a class="card__link" href="services.html#interior">Interior detail</a></h3>
               <p>Seats, carpets, mats and boot vacuumed. Dash, console, wheel and door trims wiped down.</p>
-            </li>
-            <li class="svc-item">
-              <h3><a href="services.html#stains">Stain removal and shampoo</a></h3>
+              <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
+            </article>
+          </li>
+          <li class="cards__item" data-card>
+            <article class="card">
+              <p class="tag">Inside</p>
+              <h3 class="card__title"><a class="card__link" href="services.html#stains">Stains and shampoo</a></h3>
               <p>Spilt drinks, food and muddy footprints lifted out of the seats and carpet.</p>
-            </li>
-            <li class="svc-item">
-              <h3><a href="services.html#exterior">Exterior hand wash and hand wax</a></h3>
+              <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
+            </article>
+          </li>
+          <li class="cards__item" data-card>
+            <article class="card">
+              <p class="tag">Outside</p>
+              <h3 class="card__title"><a class="card__link" href="services.html#exterior">Hand wash and wax</a></h3>
               <p>Washed by hand top to bottom, wheels included, then waxed and buffed off by hand.</p>
-            </li>
-            <li class="svc-item">
-              <h3><a href="services.html#clay-bar">Clay bar treatment</a></h3>
+              <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
+            </article>
+          </li>
+          <li class="cards__item" data-card>
+            <article class="card">
+              <p class="tag">Paint</p>
+              <h3 class="card__title"><a class="card__link" href="services.html#clay-bar">Clay bar</a></h3>
               <p>Lifts the tar and grime a wash leaves behind, so wax and polish sit properly.</p>
-            </li>
-            <li class="svc-item">
-              <h3><a href="services.html#polish">Cut, polish and buff</a></h3>
-              <p>Machine polished to bring the gloss back and take out light scratches and swirl marks.</p>
-            </li>
-          </ul>
-        </div>
+              <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
+            </article>
+          </li>
+          <li class="cards__item cards__item--wide" data-card>
+            <article class="card">
+              <p class="tag">Paint</p>
+              <h3 class="card__title"><a class="card__link" href="services.html#polish">Cut, polish and buff</a></h3>
+              <p>Machine polished to bring the gloss back and take out light scratches and the swirl marks automatic car washes leave behind.</p>
+              <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
+            </article>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="section on-paint" id="where" aria-labelledby="where-title">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 id="where-title">Drop it off, or Jack comes to you</h2>
+        <div class="section-head" data-in>
+          <h2 id="where-title" class="split-words">Drop it off, or Jack comes to you.</h2>
           <p>Based in Victoria Point. Drop it off, or Jack comes to you anywhere in the Redlands. You get the drop-off address when you book.</p>
         </div>
         <div class="where-cols">
-          <article class="where-col" data-reveal>
-            <h3>Drop it at Jack's place</h3>
+          <article class="where-col" data-in>
+            <p class="tag">Drop-off</p>
+            <h3>At Jack's place</h3>
             <p class="suits">Good if you're local, or for a bigger job where the car's better off with him for the day.</p>
             <ul class="ticks">
               <li>Text Jack the car and what it needs, and agree a day and time.</li>
@@ -212,8 +303,9 @@
               <li>Leave it with him and pick it up when it's done.</li>
             </ul>
           </article>
-          <article class="where-col is-mobile" data-reveal>
-            <h3>Jack comes to your driveway</h3>
+          <article class="where-col is-mobile" data-in>
+            <p class="tag">Mobile</p>
+            <h3>In your driveway</h3>
             <p class="suits">Good if you can't be without the car, or you'd rather not drive it over.</p>
             <ul class="ticks">
               <li>Anywhere in the Redlands. Tell him your suburb when you text.</li>
@@ -225,34 +317,26 @@
       </div>
     </section>
 
-    <section class="section on-navy" id="reviews" aria-labelledby="reviews-title">
-      <div class="wrap reviews-inner" data-reveal>
-        <div>
-          <p class="score" aria-hidden="true">5.0</p>
-          <div class="gems-row" aria-hidden="true">
-            <svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg>
-            <svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg>
-            <svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg>
-            <svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg>
-            <svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg>
-          </div>
-        </div>
-        <div class="reviews-copy">
-          <h2 id="reviews-title">5.0 on Google from 6 reviews</h2>
+    <section class="section on-ink" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap reviews-inner">
+        <p class="score" aria-hidden="true" data-in><span class="count" data-count="5.0" data-decimals="1">5.0</span></p>
+        <div class="reviews-copy" data-in>
+          <p class="rating-pill"><b>5.0</b> <span class="gems-row" aria-hidden="true"><svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg><svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg><svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg><svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg><svg viewBox="0 0 20 15"><polygon points="4,0 16,0 20,4 10,15 0,4"/></svg></span> 6 Google reviews</p>
+          <h2 id="reviews-title" class="split-words">5.0 on Google from 6 reviews.</h2>
           <p>Six reviews so far, every one of them five stars. Read them in the customers' own words on Google.</p>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Diamond+Coat+Detailing+Victoria+Point+QLD">Read the reviews on Google</a>
+          <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&amp;query=Diamond+Coat+Detailing+Victoria+Point+QLD" data-magnetic>Read the reviews on Google <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span></a>
         </div>
       </div>
     </section>
 
     <section class="section on-paint" id="not-offered" aria-labelledby="nope-title">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <h2 id="nope-title">What Jack doesn't do</h2>
+        <div class="section-head" data-in>
+          <h2 id="nope-title" class="split-words">What Jack doesn't do.</h2>
           <p>He'd rather tell you now than take the job and send you somewhere else halfway through.</p>
         </div>
         <div class="nope">
-          <ul class="nope-list" data-reveal>
+          <ul class="nope-list" data-in>
             <li>
               <span class="nope-mark" aria-hidden="true"></span>
               <strong>Ceramic coating</strong>
@@ -269,7 +353,7 @@
               <span>Light scratches and swirl marks, yes. Multi-stage correction, no.</span>
             </li>
           </ul>
-          <div class="nope-panel" data-reveal>
+          <div class="nope-panel on-ink" data-in>
             <p><strong>Deep scratches go to a panel shop.</strong> If a scratch has gone through the paint, no amount of polishing will fix it.</p>
             <p>Not sure which side of the line yours is on? <a href="sms:+61480253451">Text Jack a photo</a> and he'll tell you straight.</p>
           </div>
@@ -277,15 +361,19 @@
       </div>
     </section>
 
-    <section class="section on-facet closing" aria-labelledby="closing-title">
+    <section class="section on-paint" id="contact" aria-labelledby="call-title">
       <div class="wrap">
-        <h2 id="closing-title">Not sure what it needs? Text Jack a photo.</h2>
-        <p>He'll tell you what he'd do with it and what it'll cost.</p>
-        <div class="actions">
-          <a class="btn btn-navy" href="sms:+61480253451">Text Jack a photo</a>
-          <a class="btn btn-line" href="tel:+61480253451">Call 0480 253 451</a>
+        <div class="call-panel on-ink" data-in>
+          <h2 id="call-title" class="split-words">Not sure what it needs?</h2>
+          <p>Text Jack a photo. He'll tell you what he'd do with it and what it'll cost.</p>
+          <a class="call-panel__num" href="sms:+61480253451">0480 253 451</a>
+          <div class="actions">
+            <a class="btn btn-light btn-sheen" href="sms:+61480253451" data-magnetic>Text Jack</a>
+            <a class="btn btn-light" href="tel:+61480253451" data-magnetic>Call</a>
+            <button class="btn btn-glass copy-btn" type="button" data-copy="0480 253 451" hidden>Copy number</button>
+          </div>
+          <p class="copy-status" role="status"></p>
         </div>
-        <p class="text-hint">On a computer? Text 0480 253 451 from your phone.</p>
       </div>
     </section>
   </main>
@@ -297,13 +385,13 @@
           <source srcset="images/logo-360.webp" type="image/webp">
           <img src="images/logo-360.png" width="360" height="359" alt="Diamond Coat Detailing logo" loading="lazy">
         </picture>
-        <p>Victoria Point and the Redlands. Drop-off at Jack's place, or he comes to you.</p>
+        <p>Car detailing by hand. Victoria Point and the Redlands. Drop-off at Jack's place, or he comes to you.</p>
       </div>
       <div>
         <h2 class="footer-h">Contact Jack</h2>
+        <a class="footer-num" href="tel:+61480253451">0480 253 451</a>
         <ul class="footer-list">
-          <li><a href="sms:+61480253451">Text 0480 253 451</a></li>
-          <li><a href="tel:+61480253451">Call 0480 253 451</a></li>
+          <li><a href="sms:+61480253451">Send Jack a text</a></li>
           <li><a href="mailto:diamondcoatdetails@gmail.com">diamondcoatdetails@gmail.com</a></li>
         </ul>
       </div>
@@ -328,8 +416,8 @@
   </footer>
 
   <div class="mobile-bar">
-    <a class="btn btn-facet" href="sms:+61480253451">Text Jack</a>
-    <a class="btn btn-ghost" href="tel:+61480253451">Call</a>
+    <a class="btn btn-light btn-sheen" href="sms:+61480253451">Text Jack</a>
+    <a class="btn btn-glass" href="tel:+61480253451">Call</a>
   </div>
 </body>
 </html>
