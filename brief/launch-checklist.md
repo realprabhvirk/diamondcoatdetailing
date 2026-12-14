@@ -15,5 +15,5 @@ Open items for Jack (from section 12 of the brief):
 At launch:
 
 - Remove `<meta name="robots" content="noindex">` from `site/index.html` and `site/services.html`.
-- Swap `https://diamond-coat-detailing.pages.dev` for the real domain in canonical, Open Graph and JSON-LD URLs.
+- Swap `https://diamondcoatdetailing.pages.dev` for the real domain in canonical, Open Graph and JSON-LD URLs.
 - Swap the Google link (a Maps search URL) for the direct listing link if Jack sends it.
