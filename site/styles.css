@@ -764,6 +764,20 @@ a:hover {
   opacity: 0;
 }
 
+/* Photo set into the gem: facets glaze over it */
+
+.gem--photo .edge polygon {
+  fill-opacity: 0.16;
+}
+
+.gem--photo .edge .t1 {
+  fill-opacity: 0.3;
+}
+
+.gem--photo .edge .t6 {
+  fill-opacity: 0.3;
+}
+
 .hero-sm {
   --gem-w: clamp(220px, 58vw, 300px);
   --tip: 64%;
@@ -864,12 +878,13 @@ a:hover {
 }
 
 .card {
+  --pad: clamp(1.5rem, 3vw, 2rem);
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   min-height: 15rem;
-  padding: clamp(1.5rem, 3vw, 2rem);
+  padding: var(--pad);
   border-radius: var(--r-lg);
   background: var(--white);
   box-shadow: var(--shadow-soft);
@@ -993,24 +1008,81 @@ a:hover {
   z-index: 1;
 }
 
-.card__gem {
+/* Cards with a photo */
+
+.card--photo {
+  overflow: hidden;
+}
+
+.card__media {
+  display: block;
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 1.5rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ink-2);
+}
+
+.card__media img,
+.where-col__media img,
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__media img {
+  transition: transform 1.2s var(--ease-expo);
+}
+
+.motion .card:hover .card__media img {
+  transform: scale(1.05);
+}
+
+.card--photo .card__title {
+  margin-top: 1rem;
+}
+
+.card--photo .card__go {
+  background: rgba(15, 17, 20, 0.6);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+  color: var(--chrome);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.card--photo:hover .card__go {
+  background: var(--chrome);
+  color: var(--ink);
+}
+
+/* Feature card with a photo behind it */
+
+.card__bg {
   position: absolute;
-  right: -2.5rem;
-  bottom: -4rem;
-  width: 14rem;
-  height: auto;
-  opacity: 0.9;
-  transition: transform 0.9s var(--ease-expo);
+  inset: 0;
+  z-index: 0;
+  display: block;
 }
 
-.card--dark:hover .card__gem {
-  transform: translate(-0.5rem, -0.5rem) rotate(-6deg);
+.card__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  transition: transform 1.4s var(--ease-expo);
 }
 
-.card__gem .edge-soft {
-  stroke: var(--ink);
-  stroke-width: 4;
-  stroke-linejoin: round;
+.card__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(15, 17, 20, 0.95) 0%, rgba(15, 17, 20, 0.86) 42%, rgba(15, 17, 20, 0.35) 100%);
+}
+
+.motion .card--cover:hover .card__bg img {
+  transform: scale(1.05);
 }
 
 .card__more {
@@ -1122,9 +1194,18 @@ html:not(.motion) .steps__num {
 }
 
 .where-col.is-mobile {
+  overflow: hidden;
   background: var(--ink);
   color: var(--white);
   box-shadow: var(--shadow-deep);
+}
+
+.where-col__media {
+  display: block;
+  margin: calc(clamp(1.75rem, 4vw, 2.75rem) * -1) calc(clamp(1.75rem, 4vw, 2.75rem) * -1) 1.75rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink-2);
 }
 
 .where-col .tag {
@@ -1468,6 +1549,43 @@ html:not(.motion) .steps__num {
   transform: rotate(45deg);
 }
 
+/* Photos on the services page */
+
+.photo {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--ink-2);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 4 / 3;
+}
+
+.on-ink .photo,
+.on-ink-2 .photo {
+  box-shadow: var(--shadow-deep);
+}
+
+.photo--band {
+  margin-bottom: 2rem;
+  aspect-ratio: 16 / 9;
+}
+
+.split__side {
+  display: grid;
+  gap: 1.25rem;
+  align-self: start;
+}
+
+.svc-intro {
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: center;
+}
+
+.svc-intro .inset {
+  max-width: none;
+}
+
 .svc-compact {
   padding-top: 0;
 }
@@ -1676,6 +1794,17 @@ html:not(.motion) .steps__num {
   max-width: none;
 }
 
+.footer-base .photo-credit {
+  max-width: 62rem;
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.photo-credit a {
+  color: var(--chrome);
+}
+
 /* Mobile action bar */
 
 .mobile-bar {
@@ -1820,6 +1949,10 @@ html:not(.motion) .steps__num {
     grid-column: 1 / -1;
   }
 
+  .cards__item--wide .card__media {
+    aspect-ratio: 16 / 9;
+  }
+
   .two-up {
     grid-template-columns: 1fr 1fr;
   }
@@ -1893,6 +2026,50 @@ html:not(.motion) .steps__num {
     grid-template-columns: 7fr 5fr;
   }
 
+  .svc-intro {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .photo--band {
+    aspect-ratio: 5 / 2;
+  }
+
+  .cards__item--wide .card--photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 2.5rem;
+  }
+
+  .cards__item--wide .card__media {
+    grid-row: 1 / -1;
+    margin: calc(var(--pad) * -1) 0 calc(var(--pad) * -1) calc(var(--pad) * -1);
+    aspect-ratio: auto;
+    min-height: 18rem;
+  }
+
+  .cards__item--wide .card--photo .tag {
+    margin-bottom: 0;
+    justify-self: start;
+  }
+
+  .cards__item--wide .card--photo .card__title {
+    margin-top: 2.5rem;
+  }
+
+  .cards__item--wide .card--photo .card__go {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    color: var(--ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .cards__item--wide .card--photo:hover .card__go {
+    background: var(--ink);
+    color: var(--chrome);
+  }
+
   .three-up {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1945,9 +2122,7 @@ html:not(.motion) .steps__num {
     padding-bottom: 8.5rem;
   }
 
-  .card__gem {
-    width: 11rem;
-    right: -1.5rem;
-    bottom: -3rem;
+  .card__bg::after {
+    background: linear-gradient(180deg, rgba(15, 17, 20, 0.94) 0%, rgba(15, 17, 20, 0.86) 55%, rgba(15, 17, 20, 0.3) 100%);
   }
 }

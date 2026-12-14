@@ -112,7 +112,7 @@
           </li>
         </ul>
       </div>
-      <svg class="gem" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
+      <svg class="gem gem--photo" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="gem-clip">
             <polygon points="117,0 454,0 570,115 285,415 0,115"/>
@@ -123,6 +123,7 @@
             <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
           </linearGradient>
         </defs>
+        <image class="gem__photo" href="images/gem-hand-wash.jpg" x="0" y="0" width="570" height="415" preserveAspectRatio="xMidYMid slice" clip-path="url(#gem-clip)"/>
         <g class="edge">
           <polygon class="t2" points="117,0 0,115 142,115"/>
           <polygon class="t3" points="117,0 142,115 201,0"/>
@@ -217,33 +218,20 @@
         </div>
         <ul class="cards" role="list">
           <li class="cards__item cards__item--feature" data-card>
-            <article class="card card--dark">
+            <article class="card card--dark card--cover">
+              <picture class="card__bg"><source type="image/webp" srcset="images/photo-bonnet.webp"><img src="images/photo-bonnet.jpg" width="1100" height="825" alt="Stock photo: a gloved hand buffing a dark bonnet with a microfibre cloth" loading="lazy" decoding="async"></picture>
               <div class="card__body">
                 <p class="tag">The whole car</p>
                 <h3 class="card__title"><a class="card__link" href="services.html#full-detail">Full detail, inside and out</a></h3>
                 <p>The interior detail and the hand wash and wax in one go, with a shampoo where the seats need it. If the paint calls for it, Jack adds a clay bar or a polish.</p>
                 <p class="card__more">The one for the family car that hasn't had any love in a while.</p>
               </div>
-              <svg class="card__gem" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
-                <g class="edge-soft">
-                  <polygon class="t2" points="117,0 0,115 142,115"/>
-                  <polygon class="t3" points="117,0 142,115 201,0"/>
-                  <polygon class="t4" points="201,0 142,115 285,115"/>
-                  <polygon class="t1" points="201,0 285,115 370,0"/>
-                  <polygon class="t3" points="370,0 285,115 428,115"/>
-                  <polygon class="t5" points="370,0 428,115 454,0"/>
-                  <polygon class="t4" points="454,0 428,115 570,115"/>
-                  <polygon class="t2" points="0,115 142,115 285,415"/>
-                  <polygon class="t4" points="142,115 285,115 285,415"/>
-                  <polygon class="t5" points="285,115 428,115 285,415"/>
-                  <polygon class="t6" points="428,115 570,115 285,415"/>
-                </g>
-              </svg>
               <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
             </article>
           </li>
           <li class="cards__item" data-card>
-            <article class="card">
+            <article class="card card--photo">
+              <picture class="card__media"><source type="image/webp" srcset="images/photo-dashboard.webp"><img src="images/photo-dashboard.jpg" width="1000" height="750" alt="Stock photo: a hand spraying interior cleaner over a car's steering wheel and dials" loading="lazy" decoding="async"></picture>
               <p class="tag">Inside</p>
               <h3 class="card__title"><a class="card__link" href="services.html#interior">Interior detail</a></h3>
               <p>Seats, carpets, mats and boot vacuumed. Dash, console, wheel and door trims wiped down.</p>
@@ -251,7 +239,8 @@
             </article>
           </li>
           <li class="cards__item" data-card>
-            <article class="card">
+            <article class="card card--photo">
+              <picture class="card__media"><source type="image/webp" srcset="images/photo-leather-seat.webp"><img src="images/photo-leather-seat.jpg" width="680" height="510" alt="Stock photo: a hand wiping down a black leather seat with a blue cloth" loading="lazy" decoding="async"></picture>
               <p class="tag">Inside</p>
               <h3 class="card__title"><a class="card__link" href="services.html#stains">Stains and shampoo</a></h3>
               <p>Spilt drinks, food and muddy footprints lifted out of the seats and carpet.</p>
@@ -259,7 +248,8 @@
             </article>
           </li>
           <li class="cards__item" data-card>
-            <article class="card">
+            <article class="card card--photo">
+              <picture class="card__media"><source type="image/webp" srcset="images/photo-wash-bay.webp"><img src="images/photo-wash-bay.jpg" width="1100" height="825" alt="Stock photo: a man rinsing a dark convertible with a pressure washer" loading="lazy" decoding="async"></picture>
               <p class="tag">Outside</p>
               <h3 class="card__title"><a class="card__link" href="services.html#exterior">Hand wash and wax</a></h3>
               <p>Washed by hand top to bottom, wheels included, then waxed and buffed off by hand.</p>
@@ -267,15 +257,17 @@
             </article>
           </li>
           <li class="cards__item" data-card>
-            <article class="card">
+            <article class="card card--dark">
               <p class="tag">Paint</p>
               <h3 class="card__title"><a class="card__link" href="services.html#clay-bar">Clay bar</a></h3>
               <p>Lifts the tar and grime a wash leaves behind, so wax and polish sit properly.</p>
+              <p class="card__more">The bag test: put your hand in a sandwich bag and run it over clean paint. Gritty means it needs a clay.</p>
               <span class="card__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 11h10.6l-4.3-4.3 1.4-1.4L19.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg></span>
             </article>
           </li>
           <li class="cards__item cards__item--wide" data-card>
-            <article class="card">
+            <article class="card card--photo">
+              <picture class="card__media"><source type="image/webp" srcset="images/photo-polisher.webp"><img src="images/photo-polisher.jpg" width="1000" height="750" alt="Stock photo: two hands running a dual-action polisher over dark paint" loading="lazy" decoding="async"></picture>
               <p class="tag">Paint</p>
               <h3 class="card__title"><a class="card__link" href="services.html#polish">Cut, polish and buff</a></h3>
               <p>Machine polished to bring the gloss back and take out light scratches and the swirl marks automatic car washes leave behind.</p>
@@ -304,6 +296,7 @@
             </ul>
           </article>
           <article class="where-col is-mobile" data-in>
+            <picture class="where-col__media"><source type="image/webp" srcset="images/photo-driveway.webp"><img src="images/photo-driveway.jpg" width="1100" height="825" alt="Stock photo: a blue hatchback being rinsed in a home driveway" loading="lazy" decoding="async"></picture>
             <p class="tag">Mobile</p>
             <h3>In your driveway</h3>
             <p class="suits">Good if you can't be without the car, or you'd rather not drive it over.</p>
@@ -412,6 +405,7 @@
     </div>
     <div class="wrap footer-base">
       <p>&copy; 2026 Diamond Coat Detailing. Car detailing by Jack, Victoria Point QLD.</p>
+      <p class="photo-credit">Photos are stock, standing in until Jack's own go up. They aren't his work. By Squeegeedetailofficial, Harrycapta and Juanacosta84 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), via Wikimedia Commons, and Unsplash. Cropped, with brand marks blurred.</p>
     </div>
   </footer>
 

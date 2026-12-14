@@ -75,7 +75,7 @@
           </nav>
         </div>
       </div>
-      <svg class="gem" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
+      <svg class="gem gem--photo" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="gem-clip">
             <polygon points="117,0 454,0 570,115 285,415 0,115"/>
@@ -86,6 +86,7 @@
             <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
           </linearGradient>
         </defs>
+        <image class="gem__photo" href="images/gem-polisher.jpg" x="0" y="0" width="570" height="415" preserveAspectRatio="xMidYMid slice" clip-path="url(#gem-clip)"/>
         <g class="edge">
           <polygon class="t2" points="117,0 0,115 142,115"/>
           <polygon class="t3" points="117,0 142,115 201,0"/>
@@ -118,8 +119,10 @@
           <p>It fixes the cabin that's slowly filled up with dust, dirt and whatever the kids dropped. You get in and it feels like a car you look after again.</p>
           <p class="suits-line"><b>Suits</b> The daily family car, a car about to be sold, and the cabin after a beach trip.</p>
         </div>
-        <div class="panel" data-in>
-          <h3>Vacuumed</h3>
+        <div class="split__side">
+          <picture class="photo" data-in><source type="image/webp" srcset="images/photo-dashboard.webp"><img src="images/photo-dashboard.jpg" width="1000" height="750" alt="Stock photo: a hand spraying interior cleaner over a car's steering wheel and dials" loading="lazy" decoding="async"></picture>
+          <div class="panel" data-in>
+            <h3>Vacuumed</h3>
           <ul class="dots">
             <li>Seats, and the gaps beside them</li>
             <li>Carpets and floor mats</li>
@@ -132,12 +135,13 @@
             <li>Steering wheel</li>
             <li>Door trims</li>
           </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="svc svc-compact on-paint" id="stains" aria-labelledby="stains-title">
-      <div class="wrap">
+      <div class="wrap svc-intro">
         <div class="inset" data-in>
           <p class="eyebrow">Inside</p>
           <h2 id="stains-title" class="split-words">Stain removal and shampoo</h2>
@@ -145,15 +149,19 @@
           <p>It fixes the marks a vacuum can't touch. He can do it on its own or add it to an interior detail. Send a photo of the mark and he'll tell you if it'll come out.</p>
           <p class="suits-line"><b>Suits</b> Fabric seats under a child seat, a spilt coffee, and carpets after a muddy weekend.</p>
         </div>
+        <picture class="photo" data-in><source type="image/webp" srcset="images/photo-leather-seat.webp"><img src="images/photo-leather-seat.jpg" width="680" height="510" alt="Stock photo: a hand wiping down a black leather seat with a blue cloth" loading="lazy" decoding="async"></picture>
       </div>
     </section>
 
     <section class="svc on-ink" id="exterior" aria-labelledby="exterior-title">
       <div class="wrap">
+        <div class="svc-intro">
         <div data-in>
           <p class="eyebrow">Outside</p>
           <h2 id="exterior-title" class="split-words">Exterior hand wash and hand wax</h2>
           <p class="lede">No brushes, no drive-through. Washed by hand, waxed by hand.</p>
+        </div>
+          <picture class="photo" data-in><source type="image/webp" srcset="images/photo-hand-wash.webp"><img src="images/photo-hand-wash.jpg" width="800" height="600" alt="Stock photo: a soapy wash mitt worked over the front of a dark car" loading="lazy" decoding="async"></picture>
         </div>
         <div class="two-up">
           <div class="glass-dark" data-in>
@@ -187,11 +195,14 @@
 
     <section class="svc on-ink-2" id="polish" aria-labelledby="polish-title">
       <div class="wrap">
+        <div class="svc-intro">
         <div data-in>
           <p class="eyebrow">Paint</p>
           <h2 id="polish-title" class="big-title split-words">Cut, polish and buff</h2>
           <p class="lede">Jack machine polishes the paint to bring back the gloss that years of washing and sun take off it.</p>
           <p>The cut takes off a fine layer of dull, scratched clear coat. The polish and buff bring the shine up after it.</p>
+        </div>
+          <picture class="photo" data-in><source type="image/webp" srcset="images/photo-polisher.webp"><img src="images/photo-polisher.jpg" width="1000" height="750" alt="Stock photo: two hands running a dual-action polisher over dark paint" loading="lazy" decoding="async"></picture>
         </div>
         <div class="three-up">
           <div class="glass-dark" data-in>
@@ -212,10 +223,13 @@
 
     <section class="svc on-paint" id="full-detail" aria-labelledby="full-title">
       <div class="wrap">
+        <div class="svc-intro">
         <div data-in>
           <p class="eyebrow">The whole car</p>
           <h2 id="full-title" class="big-title split-words">Full detail, inside and out</h2>
           <p class="lede">The interior detail and the exterior hand wash and wax in one go. The job to book when the whole car needs it.</p>
+        </div>
+          <picture class="photo" data-in><source type="image/webp" srcset="images/photo-bonnet.webp"><img src="images/photo-bonnet.jpg" width="1100" height="825" alt="Stock photo: a gloved hand buffing a dark bonnet with a microfibre cloth" loading="lazy" decoding="async"></picture>
         </div>
         <div class="full-grid">
           <div class="full-block" data-in>
@@ -254,6 +268,7 @@
           <h2 id="visits-title" class="split-words">If Jack's coming to you</h2>
           <p>He comes to you anywhere in the Redlands. A few things make the job go smoothly.</p>
         </div>
+        <picture class="photo photo--band" data-in><source type="image/webp" srcset="images/photo-driveway.webp"><img src="images/photo-driveway.jpg" width="1100" height="825" alt="Stock photo: a blue hatchback being rinsed in a home driveway" loading="lazy" decoding="async"></picture>
         <ul class="notes-list" role="list">
           <li data-in>
             <strong>Room to work around the car</strong>
@@ -311,6 +326,7 @@
     </div>
     <div class="wrap footer-base">
       <p>&copy; 2026 Diamond Coat Detailing. Car detailing by Jack, Victoria Point QLD.</p>
+      <p class="photo-credit">Photos are stock, standing in until Jack's own go up. They aren't his work. By Squeegeedetailofficial, Harrycapta and Juanacosta84 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), via Wikimedia Commons, and Unsplash. Cropped, with brand marks blurred.</p>
     </div>
   </footer>
 
