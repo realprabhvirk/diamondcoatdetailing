@@ -659,6 +659,43 @@ a:hover {
   );
 }
 
+/* Full-bleed photo behind the home hero */
+
+.hero--photo .stat {
+  background: rgba(15, 17, 20, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.hero--photo {
+  --gem-w: clamp(130px, 24vw, 190px);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+}
+
+.hero__bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 55%;
+}
+
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 17, 20, 0.7) 0%, rgba(15, 17, 20, 0) 22%),
+    linear-gradient(0deg, rgba(15, 17, 20, 0.55) 0%, rgba(15, 17, 20, 0) 30%),
+    linear-gradient(90deg, rgba(15, 17, 20, 0.95) 0%, rgba(15, 17, 20, 0.88) 34%, rgba(15, 17, 20, 0.45) 62%, rgba(15, 17, 20, 0.12) 100%);
+}
+
 .hero-copy {
   position: relative;
   z-index: 1;
@@ -1960,6 +1997,21 @@ html:not(.motion) .steps__num {
     animation-delay: calc(0.15s + var(--i, 0) * 0.09s);
   }
 
+  .motion .hero__bg img {
+    animation: hero-settle 2.4s var(--ease-expo) both;
+  }
+
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.08);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
   .motion .nav-shell {
     animation: drop-in 0.9s var(--ease-expo) both;
   }
@@ -2087,6 +2139,11 @@ html:not(.motion) .steps__num {
     max-width: 56%;
   }
 
+  .hero--photo {
+    --gem-w: clamp(170px, 14vw, 220px);
+    min-height: min(100svh, 60rem);
+  }
+
   .hero-sm {
     --gem-w: clamp(300px, 30vw, 430px);
     --tip: 80%;
@@ -2203,6 +2260,14 @@ html:not(.motion) .steps__num {
 }
 
 @media (max-width: 639px) {
+  .hero__bg img {
+    object-position: 72% 50%;
+  }
+
+  .hero__bg::after {
+    background: linear-gradient(180deg, rgba(15, 17, 20, 0.88) 0%, rgba(15, 17, 20, 0.66) 45%, rgba(15, 17, 20, 0.5) 75%, rgba(15, 17, 20, 0.3) 100%);
+  }
+
   .stats {
     grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;

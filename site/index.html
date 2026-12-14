@@ -85,7 +85,11 @@
   </header>
 
   <main id="main">
-    <section class="hero on-ink" aria-labelledby="hero-title">
+    <section class="hero hero--photo on-ink" aria-labelledby="hero-title">
+      <picture class="hero__bg">
+        <source type="image/webp" srcset="images/hero-wash-1000.webp 1000w, images/hero-wash-2000.webp 2000w" sizes="100vw">
+        <img src="images/hero-wash-2000.jpg" srcset="images/hero-wash-1000.jpg 1000w, images/hero-wash-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" alt="Stock photo: a detailer hand washing a black car covered in suds" fetchpriority="high" decoding="async">
+      </picture>
       <div class="wrap">
         <div class="hero-copy">
           <p class="eyebrow" data-hero>Victoria Point and the Redlands</p>
@@ -113,7 +117,7 @@
           </li>
         </ul>
       </div>
-      <svg class="gem gem--photo" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
+      <svg class="gem" viewBox="0 0 570 415" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="gem-clip">
             <polygon points="117,0 454,0 570,115 285,415 0,115"/>
@@ -124,7 +128,6 @@
             <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
           </linearGradient>
         </defs>
-        <image class="gem__photo" href="images/gem-hand-wash.jpg" x="0" y="0" width="570" height="415" preserveAspectRatio="xMidYMid slice" clip-path="url(#gem-clip)"/>
         <g class="edge">
           <polygon class="t2" points="117,0 0,115 142,115"/>
           <polygon class="t3" points="117,0 142,115 201,0"/>
@@ -418,7 +421,7 @@
     </div>
     <div class="wrap footer-base">
       <p>&copy; 2026 Diamond Coat Detailing. Car detailing by Jack, Victoria Point QLD.</p>
-      <p class="photo-credit">Photos are stock, standing in until Jack's own go up. They aren't his work. By Squeegeedetailofficial, Harrycapta and Juanacosta84 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), via Wikimedia Commons, and Unsplash. Cropped, with brand marks blurred.</p>
+      <p class="photo-credit">Photos are stock, standing in until Jack's own go up. They aren't his work. By Squeegeedetailofficial, Harrycapta and Juanacosta84 (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) and Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), via Wikimedia Commons, and Unsplash. Cropped or flipped, with brand marks blurred.</p>
     </div>
   </footer>
 
