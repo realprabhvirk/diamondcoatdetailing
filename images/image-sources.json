@@ -169,14 +169,17 @@
       "models/car.glb",
       "models/car-shadow.png",
       "images/car-hero-poster.webp",
-      "images/car-hero-poster.png"
+      "images/car-hero-poster.png",
+      "images/polish-car.webp",
+      "images/polish-car.jpg"
     ],
-    "what_it_shows": "A real sports car (badges removed) turning on a glossy showroom floor in the home page hero, with Jack's jobs pinned to the parts they're for. The poster is a still render of the same scene, shown first and kept for reduced motion, data saver or no WebGL.",
+    "what_it_shows": "A real sports car (badges removed) in a pale studio in the home page hero. Scrolling moves the camera in on each job (bonnet, wheel, rear quarter, cabin) and back out; no free spin. The poster is a still render of the same scene, shown first and kept for reduced motion, data saver or no WebGL.",
     "source": "Ferrari 458 Italia model as distributed with the three.js examples (examples/models/gltf/ferrari.glb, ferrari_ao.png); original upload: https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6",
     "author": "vicent091036",
     "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) as credited by three.js. The Sketchfab page itself could not be reached from the build environment, so the licence was confirmed only from secondary sources (three.js credits and projects that redistribute it). Check the Sketchfab page before launch.",
     "changes": "Prancing-horse badges (bonnet shield, front grille, rear), wing shields, wheel-centre caps, steering-wheel badge and the coachbuilder's side scripts removed; dressed at load (car3d.js) to look like the blue 488 Spider the client sent: bright metallic blue paint, dark wheels, yellow brake calipers (added as simple shapes, since the model has none) and a darkened interior; the floor reflection is the car mirrored and faded, lit by a dark studio with softbox reflections and real cast shadows; car-shadow.png is the model's own ferrari_ao.png inverted for use as an alpha map; Draco swapped for meshopt (1.7 MB Draco to 2.3 MB meshopt, which three.js decodes without a WASM decoder). The marque is not named anywhere on the page except this credit.",
-    "credit_line": "In the index.html footer credits (the car only appears on the home page)."
+    "credit_line": "In the index.html footer credits (the car only appears on the home page).",
+    "polish_panel": "images/polish-car.*: a still render of the same blue car, side on, composited onto a navy gradient. It's the background of the home page polish panel (hazed on the before side, crisp on the after side)."
   },
   "vendor": {
     "files": "vendor/three/*",

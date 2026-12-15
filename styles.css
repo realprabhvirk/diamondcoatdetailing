@@ -1194,3 +1194,89 @@ h3 { letter-spacing: -.01em; }
 .closer__inner--phone .closer__act { margin-top: 28px; }
 @media (min-width: 900px) { .closer__inner--phone { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); } }
 .phone .bubble--in:not(.is-dots) { color: #F2F5F9; }
+
+/* ---------- Hero sequence (car3d.js): the hero pins, and scrolling moves the camera from job to job ---------- */
+.hero__track, .hero__pin { display: contents; }
+.seq, .seq__bar { display: none; }
+.car-seq .hero--studio { display: block; min-height: 0; padding: 0; overflow: clip; background: #EEF2F6; }
+.car-seq .hero__track { display: block; height: 560vh; }
+.car-seq .hero__pin {
+  position: sticky; top: calc(var(--header-h) + var(--safe-top));
+  display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  height: calc(100vh - var(--header-h) - var(--safe-top));
+  height: calc(100svh - var(--header-h) - var(--safe-top));
+  padding: clamp(28px, 5vh, 64px) 0 clamp(18px, 3vh, 34px);
+  background:
+    radial-gradient(70% 55% at 50% 62%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #E7ECF2 0%, #F3F6F9 55%, #E1E7EE 100%);
+}
+/* the canvas covers the whole pinned frame; the poster stays in the gap between headline and buttons */
+.car-seq .showroom, .car-seq .car__stage { position: static; }
+.car-seq .car__poster { position: relative; display: block; height: 100%; }
+.car-seq .car__canvas { position: absolute; inset: 0; z-index: 0; cursor: default; }
+.car-seq .hero__top, .car-seq .hero__foot { position: relative; z-index: 2; opacity: var(--intro, 1); }
+.car-seq .hero__top { transform: translateY(calc((1 - var(--intro, 1)) * -28px)); }
+.car-seq .hero__foot { transform: translateY(calc((1 - var(--intro, 1)) * 28px)); }
+.car-seq .hero__pin.is-moving .hero__foot { pointer-events: none; visibility: hidden; }
+
+/* the caption for the job on screen: bottom left on wide screens, bottom centre on phones */
+.car-seq .seq {
+  display: block; position: absolute; z-index: 3; margin: 0; padding: 0; list-style: none;
+  left: max(var(--gutter), calc((100vw - var(--wrap, 1200px)) / 2)); bottom: clamp(34px, 7vh, 70px);
+  width: min(360px, calc(100% - 2 * var(--gutter)));
+}
+.seq__step {
+  position: absolute; left: 0; bottom: 0; width: 100%;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline;
+  padding: 16px 20px; border-radius: var(--radius); background: var(--midnight); color: var(--white);
+  box-shadow: 0 24px 48px -24px rgba(4, 16, 31, .6);
+  opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.seq__step.is-on { opacity: 1; transform: none; }
+.seq__n { grid-row: span 2; color: var(--diamond); font-style: italic; font-weight: 800; font-size: .9rem; letter-spacing: .08em; }
+.seq__step strong { font-size: 1.08rem; font-weight: 700; letter-spacing: -.01em; }
+.seq__step span:last-child { color: var(--chrome); font-size: .92rem; }
+/* progress along the bottom of the frame */
+.car-seq .seq__bar { display: block; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(8, 18, 31, .08); }
+.seq__bar span { display: block; height: 100%; width: 100%; background: var(--facet); transform-origin: 0 50%; transform: scaleX(var(--seq, 0)); }
+@media (max-width: 639px) {
+  .car-seq .seq { left: var(--gutter); right: var(--gutter); width: auto; bottom: 24px; }
+  .seq__step { padding: 14px 16px; }
+}
+.car-seq .hero [data-enter] { animation-fill-mode: backwards; }
+.car-seq .hero .showroom[data-enter] { animation: none; } /* a transform here would trap the full-frame canvas */
+
+/* The polish panel: the blue car behind it. Before the pad: hazed, swirled and flat. After: crisp and glossy. */
+.polish__layer--dull, .polish__layer--gloss { background: #04101F; isolation: isolate; }
+.polish__layer--dull::before, .polish__layer--gloss::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: url("images/polish-car.jpg") 70% 50% / cover no-repeat;
+  background-image: image-set(url("images/polish-car.webp") type("image/webp"), url("images/polish-car.jpg") type("image/jpeg"));
+}
+/* a dark wash on the left keeps the words readable over the car */
+.polish__layer--dull::after, .polish__layer--gloss::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(4, 16, 31, .78) 0%, rgba(4, 16, 31, .4) 32%, rgba(4, 16, 31, 0) 52%);
+}
+.polish__layer--dull::before { filter: grayscale(.7) brightness(.72) contrast(.72) blur(1.4px); transform: scale(1.02); }
+.polish__layer--dull::after {
+  background:
+    repeating-radial-gradient(circle at 62% 40%, rgba(255, 255, 255, .07) 0 1px, transparent 1.5px 9px),
+    repeating-radial-gradient(circle at 84% 66%, rgba(255, 255, 255, .06) 0 1px, transparent 1.5px 11px),
+    linear-gradient(0deg, rgba(190, 200, 215, .1), rgba(190, 200, 215, .1)),
+    linear-gradient(90deg, rgba(4, 16, 31, .78) 0%, rgba(4, 16, 31, .4) 32%, rgba(4, 16, 31, 0) 52%);
+}
+.polish__layer--dull .polish__word { color: rgba(255, 255, 255, .34); }
+@media (max-width: 639px) {
+  .polish__layer--dull::before, .polish__layer--gloss::before { background-position: 66% 50%; }
+  .polish__layer--dull::after, .polish__layer--gloss::after { background: linear-gradient(180deg, rgba(4, 16, 31, .85) 0%, rgba(4, 16, 31, .3) 50%, rgba(4, 16, 31, 0) 70%); }
+  .polish__layer--dull::after {
+    background:
+      repeating-radial-gradient(circle at 50% 60%, rgba(255, 255, 255, .07) 0 1px, transparent 1.5px 9px),
+      linear-gradient(0deg, rgba(190, 200, 215, .1), rgba(190, 200, 215, .1)),
+      linear-gradient(180deg, rgba(4, 16, 31, .85) 0%, rgba(4, 16, 31, .3) 50%, rgba(4, 16, 31, 0) 70%);
+  }
+  .polish__layer { align-items: flex-start; padding-top: 28px; }
+}
+.talk h2 + p { margin-top: 16px; color: var(--ink-soft); }
+.talk .closer__act .copy-note { margin-top: 8px; }

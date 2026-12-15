@@ -1,6 +1,7 @@
-// The car in the hero: a real sports car turning on a polished showroom floor, with Jack's jobs pinned to the parts
-// he works on. A still render (images/car-hero-poster.*) shows first and stays for anyone with reduced
-// motion, data saver on, or no WebGL.
+// The car in the hero: a real sports car on a pale studio floor. Scrolling drives a camera sequence: it moves in
+// on each job (paint, wheels, panels, the cabin), holds that angle, then moves on. No free spin, no drag.
+// A still render (images/car-hero-poster.*) shows first and stays for anyone with reduced motion, data saver
+// on, or no WebGL: then the hero is a normal, unpinned section.
 // Model: "Ferrari 458 Italia" by vicent091036, CC BY 4.0 (as shipped with the three.js examples),
 // badges removed; at load it's dressed like a blue 488 Spider: bright blue paint, dark wheels, yellow calipers. Its baked floor shadow is models/car-shadow.png.
 import * as THREE from './vendor/three/three.module.min.js';
@@ -26,11 +27,53 @@ function whenQuiet(fn) {
   const idle = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
 }
-if (stage && (posterMode || (!still.matches && !saveData && webglOK()))) { if (posterMode) start(); else whenQuiet(start); }
+const seqOK = !!stage && !posterMode && !still.matches && !saveData && webglOK();
+if (seqOK) document.documentElement.classList.add('car-seq');
+
+// ---- Scroll: progress through the pinned hero, smoothed. Captions follow it even before the 3D has loaded. ----
+const SHOTS = 6; // 0 wide, 1 clay bar, 2 wheels, 3 polish, 4 interior, 5 full detail
+const track = document.querySelector('[data-car-track]');
+const pin = document.querySelector('[data-car-pin]');
+const steps = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+let goal = 0, prog = 0, onSeqFrame = null, seqRaf = 0, seqPrev = 0;
+function measure() {
+  if (!track) return;
+  const r = track.getBoundingClientRect();
+  const span = track.offsetHeight - pin.offsetHeight;
+  goal = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  if (!seqRaf) { seqPrev = performance.now(); seqRaf = requestAnimationFrame(seqTick); }
+}
+function seqTick(now) {
+  seqRaf = 0;
+  const dt = Math.min(0.05, (now - seqPrev) / 1000); seqPrev = now;
+  prog += (goal - prog) * (1 - Math.exp(-dt * 7));
+  if (Math.abs(goal - prog) < 0.0004) prog = goal;
+  paintUI(prog);
+  if (onSeqFrame) onSeqFrame(prog);
+  if (prog !== goal) seqRaf = requestAnimationFrame(seqTick);
+}
+function paintUI(p) {
+  const s = p * (SHOTS - 1);
+  pin.style.setProperty('--intro', Math.max(0, 1 - s / 0.45).toFixed(3));
+  pin.style.setProperty('--seq', p.toFixed(4));
+  pin.classList.toggle('is-moving', s > 0.35);
+  steps.forEach((el) => {
+    const i = +el.dataset.step;
+    const on = Math.abs(s - i) < 0.3;
+    el.classList.toggle('is-on', on);
+  });
+}
+window.__carSeq = { p: () => prog, goal: () => goal }; // read by the site's own render checks
+if (seqOK && track && pin) {
+  window.addEventListener('scroll', measure, { passive: true });
+  window.addEventListener('resize', measure);
+  measure();
+  still.addEventListener('change', (e) => { if (e.matches) document.documentElement.classList.remove('car-seq'); });
+}
+
+if (stage && (posterMode || seqOK)) { if (posterMode) start(); else whenQuiet(start); }
 
 function start() {
-  const toggle = document.querySelector('[data-car-toggle]');
-  const hint = document.querySelector('[data-car-hint]');
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: posterMode });
   renderer.setClearColor(0x000000, 0);
@@ -42,6 +85,7 @@ function start() {
   renderer.shadowMap.autoUpdate = false; // nothing in the scene moves (the camera does), so shadows are drawn once
   const canvas = renderer.domElement;
   canvas.className = 'car__canvas';
+  canvas.style.cursor = 'default';
   canvas.setAttribute('aria-hidden', 'true');
   stage.appendChild(canvas);
 
@@ -89,87 +133,67 @@ function start() {
     camera.lookAt(look);
     camera.updateMatrixWorld(); camera.updateProjectionMatrix();
   }
-  function fit() {
+  // yFrac: how much of the frame's height the car may use (the rest is kept for the headline and buttons)
+  function fit(yFrac = 1) {
     let d = 9;
     look.set(0, carTop * 0.32, 0);
     for (let k = 0; k < 6; k++) {
       placeCamera(d);
       let xMax = 0, yMin = 1e9, yMax = -1e9;
       fitPts.forEach((p) => { tmp.copy(p).project(camera); xMax = Math.max(xMax, Math.abs(tmp.x)); yMin = Math.min(yMin, tmp.y); yMax = Math.max(yMax, tmp.y); });
-      const need = Math.max(xMax, (yMax - yMin) / 2) / 0.95;
+      const need = Math.max(xMax, (yMax - yMin) / 2 / yFrac) / 0.95;
       // shift the aim so the picture sits centred top to bottom
       const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d;
       look.y += ((yMax + yMin) / 2) * halfH * 0.9;
       d *= need;
     }
     camD = d;
-    placeCamera(d, angle);
+    return { d, ly: look.y };
   }
 
   let maxDpr = lite ? 1.5 : 1.75; // starting sharpness; steps down on its own if frames run slow
   let dropReflection = null;
+  // In the sequence the canvas covers the whole pinned hero; the opening shot fits the car into the gap
+  // between the headline and the buttons (the stage's own box), later shots use the whole frame.
+  let W = 1, H = 1;
   function size() {
-    const w = stage.clientWidth, h = stage.clientHeight;
+    const w = canvas.clientWidth || stage.clientWidth, h = canvas.clientHeight || stage.clientHeight;
     if (!w || !h) return;
+    W = w; H = h;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    fit();
+    if (!posterMode) {
+      const top = stage.offsetTop, sh = stage.offsetHeight || h;
+      const yFrac = Math.min(1, sh / h);
+      const f0 = fit(yFrac), f5 = fit(0.74);
+      SEQ[0].fitD = f0.d; SEQ[0].ly = f0.ly; SEQ[0].oy = (top + sh / 2) / h - 0.5 + 0.03;
+      SEQ[5].fitD = f5.d; SEQ[5].ly = f5.ly; SEQ[5].oy = -0.06;
+      const portrait = w / h < 0.9;
+      SEQ.forEach((s) => { if (!s.wide) s.oy = portrait ? -0.1 : 0; });
+    }
+    const f = fit(1);
+    camD = f.d;
     renderer.shadowMap.needsUpdate = true;
     render();
   }
-  new ResizeObserver(size).observe(stage);
+  const ro = new ResizeObserver(size); ro.observe(stage); ro.observe(canvas); if (pin) ro.observe(pin);
 
-  // ---- Spin: auto-rotates; drag flicks it round, then it eases back to its own pace ----
-  const BASE = 0.3; // radians per second
-  let angle = posterMode ? (window.__carAngle ?? -2.55) : -1.3, speed = posterMode ? 0 : 3.0, paused = false;
-  let dragging = false, lastX = 0, lastT = 0, dragVel = 0;
-
-  canvas.addEventListener('pointerdown', (e) => {
-    dragging = true; lastX = e.clientX; lastT = performance.now(); dragVel = 0;
-    canvas.setPointerCapture(e.pointerId); stage.classList.add('is-grabbing');
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const now = performance.now(), dx = e.clientX - lastX;
-    angle += dx * 0.009;
-    dragVel = (dx * 0.009) / Math.max(1, now - lastT) * 1000;
-    lastX = e.clientX; lastT = now; wake();
-  });
-  const endDrag = () => { if (!dragging) return; dragging = false; speed = Math.max(-6, Math.min(6, dragVel)); stage.classList.remove('is-grabbing'); };
-  canvas.addEventListener('pointerup', endDrag);
-  canvas.addEventListener('pointercancel', endDrag);
-  canvas.addEventListener('lostpointercapture', endDrag);
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      toggle.setAttribute('aria-pressed', String(paused));
-      toggle.querySelector('[data-car-label]').textContent = paused ? 'Play spin' : 'Pause spin';
-      wake();
-    });
-  }
+  let angle = posterMode ? (window.__carAngle ?? -2.55) : -2.4;
 
   // Only draw while the hero is on screen and the tab is visible.
   let onScreen = true, raf = 0, prev = 0;
   new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; wake(); }, { rootMargin: '80px' }).observe(stage);
   document.addEventListener('visibilitychange', wake);
-  still.addEventListener('change', (e) => { if (e.matches) { paused = true; speed = 0; if (toggle) toggle.setAttribute('aria-pressed', 'true'); } });
 
   function wake() { if (!raf && onScreen && !document.hidden && !posterMode) { prev = performance.now(); raf = requestAnimationFrame(tick); } }
   function tick(now) {
     raf = 0;
     const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
-    const target = paused || overHot ? 0 : BASE;
-    if (!dragging) {
-      speed += (target - speed) * Math.min(1, dt * 1.6);
-      angle += speed * dt;
-    }
     render();
-    if (!dragging) watchSpeed(dt);
-    const moving = dragging || Math.abs(speed - target) > 0.002 || target !== 0;
-    if (moving && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
+    watchSpeed(dt);
   }
+  onSeqFrame = () => wake();
   // If frames keep running slow on any device, lighten the load step by step until the spin is smooth:
   // first the floor reflection goes, then the picture renders a little smaller (never below 1x).
   let slow = 0, frames = 0, warm = 30;
@@ -186,54 +210,53 @@ function start() {
     }
   }
   function render() {
-    placeCamera(camD, angle);
+    if (posterMode && window.__carShot == null) placeCamera(camD, angle);
+    else shoot(posterMode ? window.__carShot : prog);
     renderer.render(scene, camera);
-    placeHotspots();
   }
 
-  // ---- Hotspots: what Jack does, pinned to the part of the car it's for. They fade as the part turns away. ----
-  // Each one is a link to that job on the services page; pointing at one stops the car so it's easy to click.
-  // Kept out of the tab order and hidden from screen readers: the same links are in the list of jobs below.
-  const HOTS = [
-    // p: where it sits on the body, measured once from the model (so phones don't have to ray-cast it)
-    { text: 'Machine polish', p: [0, 0.6628, -1.44], n: [0, 0.55, -0.84], href: 'services.html#polish' },
-    { text: 'Hand wash, wheels too', p: [-0.7768, 0.3159, -1.0193], n: [-1, 0, 0], href: 'services.html#exterior' },
-    { text: 'Interior vacuum & shampoo', p: [0.3386, 0.7854, 0.24], n: [0.55, 0.83, 0], href: 'services.html#interior' },
-    { text: 'Clay bar & hand wax', p: [0, 0.8458, 1.6], n: [0, 0.6, 0.8], href: 'services.html#clay-bar' },
+  // ---- The sequence: each shot is where the camera looks, from which side, how high, and how much of the car fills
+  // the frame (r: a radius round the look point, so close-ups frame the same on a phone and a wide screen).
+  // The car: 4 units nose to tail along z, nose at -z, right side at +x, wheels on the floor.
+  const SEQ = [
+    { a: -2.4, e: 8, wide: true },                                        // 0 the whole car, front three-quarter
+    { a: -2.72, e: 13, r: 0.55, look: [0.1, 0.64, -1.5] },                // 1 clay bar: low across the bonnet
+    { a: -1.85, e: 5, r: 0.62, look: [0.86, 0.34, -1.02] },                // 2 hand wash: the front wheel and caliper
+    { a: -1.18, e: 7, r: 0.6, look: [0.95, 0.62, 1.0] },                   // 3 polish: reflections over the rear quarter
+    { a: -1.6, e: 58, r: 0.66, look: [0.22, 0.56, 0.12], glass: 0.12 },   // 4 interior: down into the cabin
+    { a: -0.62, e: 9, wide: true },                                       // 5 full detail: the whole car again
   ];
-  let overHot = 0; // how many hotspots the pointer is on
-  const layer = document.createElement('div');
-  layer.className = 'hots'; layer.setAttribute('aria-hidden', 'true');
-  HOTS.forEach((h) => {
-    h.el = document.createElement('a'); h.el.className = 'hot';
-    h.el.href = h.href; h.el.tabIndex = -1;
-    h.el.addEventListener('pointerenter', () => { overHot++; speed = 0; stage.classList.add('is-holding'); wake(); });
-    h.el.addEventListener('pointerleave', () => { overHot = Math.max(0, overHot - 1); if (!overHot) stage.classList.remove('is-holding'); wake(); });
-    h.el.innerHTML = '<span class="hot__dot"></span><span class="hot__label"></span>';
-    h.el.lastChild.textContent = h.text;
-    h.normal = new THREE.Vector3().fromArray(h.n).normalize();
-    h.point = new THREE.Vector3().fromArray(h.p);
-    layer.appendChild(h.el);
-  });
-  const wn = new THREE.Vector3(), wp = new THREE.Vector3(), toCam = new THREE.Vector3();
-  let hotsReady = false;
-  function placeHotspots() {
-    if (!hotsReady) return;
-    const w = stage.clientWidth, h = stage.clientHeight;
-    HOTS.forEach((hs) => {
-      if (!hs.point) { hs.el.classList.remove('is-on'); return; }
-      wp.copy(hs.point);
-      wn.copy(hs.normal);
-      toCam.copy(camera.position).sub(wp).normalize();
-      const f = wn.dot(toCam);
-      wp.project(camera);
-      const x = (wp.x + 1) / 2 * w, y = (1 - wp.y) / 2 * h;
-      // shown only while its part faces you: a clean fade in or out, never left half-there when the spin pauses
-      hs.el.classList.toggle('is-on', f > 0.3 && x > 40 && x < w - 40);
-      hs.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-      hs.el.classList.toggle('is-flip', x > w * 0.62); // labels near the right edge open to the left
-      hs.el.classList.toggle('is-below', y < 72);      // and near the top, they hang below the dot
-    });
+  const V = (a) => new THREE.Vector3().fromArray(a);
+  SEQ.forEach((s) => { if (s.look) s.lookV = V(s.look); });
+  const lookA = new THREE.Vector3(), lookB = new THREE.Vector3();
+  const smooth = (x) => x * x * (3 - 2 * x);
+  function shotParams(s, out) {
+    const vh = THREE.MathUtils.degToRad(camera.fov / 2);
+    const half = Math.min(vh, Math.atan(Math.tan(vh) * camera.aspect));
+    if (s.wide) out.look.set(0, s.ly ?? look.y, 0); else out.look.copy(s.lookV);
+    out.d = s.wide ? (s.fitD ?? camD) : s.r / Math.sin(half);
+    out.a = s.a; out.e = THREE.MathUtils.degToRad(s.e); out.glass = s.glass ?? 0.72; out.oy = s.oy || 0;
+  }
+  const A = { look: lookA }, B = { look: lookB };
+  function shoot(p) {
+    if (posterMode && window.__carCam) { // a one-off still from any angle (used to render the polish panel's photo)
+      const s = window.__carCam; s.lookV = V(s.look); shotParams(s, A); shotParams(s, B); s.oy = 0;
+    }
+    const x = Math.min(SEQ.length - 1, Math.max(0, p * (SEQ.length - 1)));
+    const i = Math.min(SEQ.length - 2, Math.floor(x));
+    const f = smooth(Math.min(1, Math.max(0, (x - i - 0.22) / 0.56))); // holds at each shot, moves between
+    if (!(posterMode && window.__carCam)) { shotParams(SEQ[i], A); shotParams(SEQ[i + 1], B); }
+    const a = A.a + (B.a - A.a) * f, e = A.e + (B.e - A.e) * f;
+    const d = Math.exp(Math.log(A.d) + (Math.log(B.d) - Math.log(A.d)) * f) * (1 + 0.18 * Math.sin(Math.PI * f)); // eases out a touch between shots
+    tmp.copy(lookA).lerp(lookB, f);
+    // slide the picture up or down in the frame (between the headline and the buttons, or clear of a caption):
+    // the camera and its aim move together, so nothing tilts
+    const oy = A.oy + (B.oy - A.oy) * f;
+    tmp.y += oy * 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    camera.position.set(-Math.sin(a) * Math.cos(e) * d, Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d).add(tmp);
+    camera.lookAt(tmp);
+    camera.updateMatrixWorld();
+    if (glassMat) glassMat.opacity = A.glass + (B.glass - A.glass) * f;
   }
 
   // ---- Load the car ----
@@ -309,17 +332,15 @@ function start() {
 
     // prepare every shader before the first frame, so the car fades in without a stall
     try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); } catch (e) { /* compiles on first frame instead */ }
-    if (!posterMode) { stage.appendChild(layer); hotsReady = true; }
 
     size();
     stage.classList.add('is-live');
-    if (toggle) toggle.hidden = false;
-    if (hint) hint.hidden = false;
     if (posterMode) { render(); window.__carReady = true; } else wake();
   }, undefined, () => { canvas.remove(); });
 }
 
 // The model's own materials are flat placeholders; set real paint, chrome, glass and rubber by name.
+let glassMat = null;
 function paint(car) {
   const bodyPaint = new THREE.MeshPhysicalMaterial({ name: 'Body_Color', color: 0x1641ac, metalness: 0.7, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.02 });
   // Metallic flake: tiny facets in the base coat tilt the light a little each, so the paint glitters under
@@ -342,6 +363,7 @@ normal = normalize(normal + flakeHash(floor(vFlakeP * 340.0)) * 0.025);`);
   const bright = new THREE.MeshStandardMaterial({ color: 0xc3c9d0, metalness: 1, roughness: 0.3 });
   const darkWheel = new THREE.MeshStandardMaterial({ color: 0x30353c, metalness: 0.9, roughness: 0.26 }); // dark gunmetal wheels, glossy enough for the spokes to catch the light
   const glass = new THREE.MeshPhysicalMaterial({ color: 0x050b14, metalness: 0, roughness: 0.02, transparent: true, opacity: 0.72, envMapIntensity: 1.5 });
+  glassMat = glass;
   const set = (m, props) => { Object.assign(m, props); m.needsUpdate = true; };
   car.traverse((o) => {
     if (!o.isMesh || !o.material) return;

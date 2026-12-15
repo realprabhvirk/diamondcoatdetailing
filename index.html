@@ -107,41 +107,46 @@
 
   <main id="main">
 
-    <!-- Hero: the showroom. A blue car turns in a pale studio,
-         with Jack's jobs pinned to the parts of the car they're for. -->
+    <!-- Hero: a blue car in a pale studio. Scroll, and the camera moves in on each job, holds, then moves on
+         (car3d.js). With reduced motion, data saver or no WebGL it's a still picture and the section isn't pinned. -->
     <section class="hero hero--studio" aria-labelledby="hero-title">
-      <div class="wrap hero__top">
-        <h1 id="hero-title" data-enter="2">Shine Bright <span class="h1-accent">Like a Diamond</span></h1>
-      </div>
-      <div class="showroom" data-enter="3">
-        <div class="car__stage" data-car>
-          <!-- 3D: "Ferrari 458 Italia" by vicent091036 (CC BY 4.0), badges removed, repainted. The still below shows first and stays for reduced motion. -->
-          <picture class="car__poster">
-            <source srcset="images/car-hero-poster.webp" type="image/webp">
-            <img src="images/car-hero-poster.png" width="1600" height="654" fetchpriority="high" alt="A bright blue convertible sports car with dark wheels and yellow brake calipers on a pale studio floor">
-          </picture>
-        </div>
-        <div class="car__bar">
-          <button class="car__toggle" type="button" aria-pressed="false" data-car-toggle hidden>
-            <svg class="car__icon car__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
-            <svg class="car__icon car__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-            <span data-car-label>Pause spin</span>
-          </button>
-          <span class="car__hint" data-car-hint hidden>Drag to turn it</span>
-        </div>
-      </div>
-      <div class="wrap hero__foot" data-enter="4">
-        <div class="hero__act">
-          <div class="btn-row">
-            <a class="btn btn--primary" href="sms:+61480253451" data-sms data-note="hero-note"><span class="btn__label">Text us</span></a>
-            <a class="btn btn--secondary" href="tel:+61480253451">Call 0480 253 451</a>
+      <div class="hero__track" data-car-track>
+        <div class="hero__pin" data-car-pin>
+          <div class="wrap hero__top">
+            <h1 id="hero-title" data-enter="2">Shine Bright <span class="h1-accent">Like a Diamond</span></h1>
           </div>
-          <span class="copy-note" id="hero-note" aria-live="polite"></span>
+          <div class="showroom" data-enter="3">
+            <div class="car__stage" data-car>
+              <!-- 3D: "Ferrari 458 Italia" by vicent091036 (CC BY 4.0), badges removed, repainted. The still below shows first and stays for reduced motion. -->
+              <picture class="car__poster">
+                <source srcset="images/car-hero-poster.webp" type="image/webp">
+                <img src="images/car-hero-poster.png" width="1600" height="654" fetchpriority="high" alt="A bright blue convertible sports car with dark wheels and yellow brake calipers on a pale studio floor">
+              </picture>
+            </div>
+          </div>
+          <div class="wrap hero__foot" data-enter="4">
+            <div class="hero__act">
+              <div class="btn-row">
+                <a class="btn btn--primary" href="sms:+61480253451" data-sms data-note="hero-note"><span class="btn__label">Text us</span></a>
+                <a class="btn btn--secondary" href="tel:+61480253451">Call 0480 253 451</a>
+              </div>
+              <span class="copy-note" id="hero-note" aria-live="polite"></span>
+            </div>
+            <a class="hero__rating" href="https://www.google.com/maps/search/?api=1&amp;query=Diamond%20Coat%20Detailing%20Victoria%20Point%20QLD">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span>5.0 · 6 Google reviews</span>
+            </a>
+          </div>
+          <!-- what the camera is on; the same jobs are listed, with links, in "What we do" below -->
+          <ol class="seq" aria-hidden="true">
+            <li class="seq__step" data-step="1"><span class="seq__n">01</span><strong>Clay bar</strong><span>Smooth, clean paint.</span></li>
+            <li class="seq__step" data-step="2"><span class="seq__n">02</span><strong>Hand wash &amp; wheels</strong><span>Rims, tyres and calipers.</span></li>
+            <li class="seq__step" data-step="3"><span class="seq__n">03</span><strong>Polish &amp; scratch removal</strong><span>Gloss back, swirls out.</span></li>
+            <li class="seq__step" data-step="4"><span class="seq__n">04</span><strong>Interior clean &amp; vacuum</strong><span>Seats, carpets, boot and dash.</span></li>
+            <li class="seq__step" data-step="5"><span class="seq__n">05</span><strong>Full detail</strong><span>Inside and out in one go.</span></li>
+          </ol>
+          <div class="seq__bar" aria-hidden="true"><span></span></div>
         </div>
-        <a class="hero__rating" href="https://www.google.com/maps/search/?api=1&amp;query=Diamond%20Coat%20Detailing%20Victoria%20Point%20QLD">
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <span>5.0 · 6 Google reviews</span>
-        </a>
       </div>
     </section>
 
@@ -257,6 +262,35 @@
       </div>
     </section>
 
+    <!-- Texting Jack: a real-looking conversation plays out when it scrolls into view -->
+    <section class="section section--wash talk" aria-labelledby="talk-title">
+      <div class="wrap closer__inner closer__inner--phone" data-reveal>
+        <div>
+          <h2 id="talk-title">Text Jack</h2>
+          <p>Send a photo. He’ll reply with a price.</p>
+          <div class="closer__act">
+            <div class="btn-row">
+              <a class="btn btn--primary" href="sms:+61480253451" data-sms data-note="talk-note"><span class="btn__label">Text us a photo</span></a>
+            </div>
+            <span class="copy-note" id="talk-note" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="phone on-dark" aria-hidden="true">
+          <div class="phone__bar">
+            <img class="phone__avatar" src="images/logo-mark.png" width="160" height="130" alt="">
+            <span class="phone__who"><strong>Jack</strong><span>Diamond Coat Detailing</span></span>
+          </div>
+          <div class="phone__thread" data-thread>
+            <p class="bubble bubble--out">Hi, can I book a full detail? It’s the blue hatch.</p>
+            <p class="bubble bubble--in">Hey, Jack here. Yep, no worries. A full detail starts from $159.</p>
+            <p class="bubble bubble--out">Saturday at Victoria Point?</p>
+            <p class="bubble bubble--in">Saturday works. I’ll text you the address.</p>
+          </div>
+          <div class="phone__input"><span>Text message</span><span class="phone__send"><svg><use href="#i-arrow"/></svg></span></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Two ways to book -->
     <section class="section section--white" id="how-it-works" aria-labelledby="ways-title">
       <div class="wrap" data-reveal>
@@ -365,7 +399,7 @@
 
     <!-- Closing band: the two ways to start, the full list is on contact.html -->
     <section class="section section--wash closer" aria-labelledby="closer-title">
-      <div class="wrap closer__inner closer__inner--phone" data-reveal>
+      <div class="wrap closer__inner" data-reveal>
         <div>
           <h2 id="closer-title">Book a detail</h2>
           <p>Text a photo for a price.</p>
@@ -376,19 +410,6 @@
             </div>
             <span class="copy-note" id="closer-note" aria-live="polite"></span>
           </div>
-        </div>
-        <div class="phone on-dark" aria-hidden="true">
-          <div class="phone__bar">
-            <img class="phone__avatar" src="images/logo-mark.png" width="160" height="130" alt="">
-            <span class="phone__who"><strong>Jack</strong><span>Diamond Coat Detailing</span></span>
-          </div>
-          <div class="phone__thread" data-thread>
-            <p class="bubble bubble--out">Hi, can I book a full detail? It’s the blue hatch.</p>
-            <p class="bubble bubble--in">Hey, Jack here. Yep, no worries. A full detail starts from $159.</p>
-            <p class="bubble bubble--out">Saturday at Victoria Point?</p>
-            <p class="bubble bubble--in">Saturday works. I’ll text you the address.</p>
-          </div>
-          <div class="phone__input"><span>Text message</span><span class="phone__send"><svg><use href="#i-arrow"/></svg></span></div>
         </div>
       </div>
     </section>
