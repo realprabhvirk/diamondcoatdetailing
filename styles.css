@@ -1,41 +1,41 @@
-/* Diamond Coat Detailing — one stylesheet for the whole site.
-   Palette sampled from Jack's logo badge (re-sample from images/logo-diamond-coat-badge.png once it is in). */
+/* Diamond Coat Detailing: one stylesheet for the whole site. */
 
 :root {
-  /* Palette: deep ink navy, one sapphire blue matched to the car's paint, cool silver. */
-  --midnight: #070C18;   /* header, footer, hero, reviews band */
-  --facet: #1D5BD8;      /* sapphire: buttons + links on light (5.9:1 on white) */
-  --diamond: #4D8BF5;    /* bright sapphire: accent on navy (5.8:1 on midnight) */
-  --ice: #9DC2FF;        /* pale highlight: stars, numbers, focus on navy */
-  --chrome: #B9C2D0;     /* silver: secondary text on navy, dividers */
-  --wash: #F2F4F8;       /* cool light section ground */
+  /* Palette: graphite, warm white, stone. One bronze accent, used sparingly. */
+  --midnight: #121212;   /* dark grounds: header, footer, reviews, polish */
+  --facet: #151515;      /* primary on light: buttons, numbers, prices */
+  --diamond: #F1EEE8;    /* primary on dark: buttons */
+  --ice: #C9A56A;        /* champagne accent on dark: stars, small numbers, focus */
+  --chrome: #A8A49C;     /* secondary text on dark (7.6:1 on graphite) */
+  --wash: #F3F1EC;       /* warm light ground */
   --white: #FFFFFF;
-  --ink: #0A1122;
-  --ink-soft: #4A5468;   /* secondary copy on white/wash (7.5:1 on white) */
-  --line: #DCE1E9;
-  --facet-deep: #1648B0; /* --facet hovered */
-  --midnight-raised: #0E1729; /* image ground while a photo loads on navy */
+  --ink: #151515;
+  --ink-soft: #5C5953;   /* secondary text on light (6.6:1 on wash) */
+  --line: #E1DDD5;
+  --facet-deep: #000000;
+  --midnight-raised: #1C1C1C;
+  --accent-ink: #7A5C2E; /* bronze on light (6.1:1 on wash) */
 
-  /* Depth: neutral layered shadows for light grounds, a deeper one for navy */
-  --shadow-sm: 0 2px 3px -1px rgba(0, 0, 0, .1), 0 1px 0 0 rgba(10, 17, 34, .02), 0 0 0 1px rgba(10, 17, 34, .08);
-  --shadow-md: 0 0 0 1px rgba(0, 0, 0, .06), 0 1px 1px -.5px rgba(0, 0, 0, .06), 0 3px 3px -1.5px rgba(0, 0, 0, .06), 0 6px 6px -3px rgba(0, 0, 0, .06), 0 12px 12px -6px rgba(0, 0, 0, .06), 0 24px 24px -12px rgba(0, 0, 0, .06);
-  --shadow-lg: 0 2.8px 2.2px rgba(0, 0, 0, .034), 0 6.7px 5.3px rgba(0, 0, 0, .048), 0 12.5px 10px rgba(0, 0, 0, .06), 0 22.3px 17.9px rgba(0, 0, 0, .072), 0 41.8px 33.4px rgba(0, 0, 0, .086), 0 100px 80px rgba(0, 0, 0, .12);
-  --shadow-dark: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 48px -16px rgba(0, 0, 0, .6);
+  /* Depth: soft, neutral shadows only */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .06), 0 0 0 1px rgba(0, 0, 0, .06);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 20px -10px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .05);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .04), 0 24px 48px -24px rgba(0, 0, 0, .28);
+  --shadow-dark: 0 24px 48px -24px rgba(0, 0, 0, .5);
 
-  /* Glass on navy */
-  --glass-fill: rgba(255, 255, 255, .055);
-  --glass-rim: rgba(185, 194, 208, .16);
-  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .09);
-  --glass-blur: blur(14px) saturate(150%);
+  /* Solid surfaces on dark (no glass) */
+  --glass-fill: #1E1E1E;
+  --glass-rim: rgba(255, 255, 255, .12);
+  --glass-hi: 0 0 0 0 transparent;
+  --glass-blur: none;
 
-  --font-display: "Michroma", system-ui, sans-serif;
-  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
 
   --wrap: 1200px;
   --gutter: clamp(20px, 5vw, 40px);
-  --radius: 14px;
-  --radius-sm: 10px;
-  --pill: 999px;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --pill: 8px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --spring: cubic-bezier(.34, 1.36, .64, 1);
@@ -188,13 +188,6 @@ a:hover { text-decoration-thickness: 2px; }
 
 .copy-note { display: block; min-height: 1.4em; margin-top: 10px; font-size: .9rem; color: var(--ink-soft); }
 .on-dark .copy-note { color: var(--chrome); }
-
-/* ---------- Moving facet field: the logo's diamond, as a whole surface of cut facets catching the light ---------- */
-.facets { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; }
-.facets--hero {
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, .35) 70%, transparent 96%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, .35) 70%, transparent 96%);
-}
 
 /* ---------- Header: a full-width glass bar with a sliding pill nav ---------- */
 .site-header {
@@ -762,7 +755,6 @@ a:hover { text-decoration-thickness: 2px; }
   border: 1px solid rgba(185, 194, 208, .25);
   box-shadow: 0 0 0 8px #0C1424, 0 0 0 9px rgba(185, 194, 208, .25), var(--shadow-lg);
 }
-.phone .facets { opacity: .9; }
 .phone__bar {
   display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 26px;
   background: rgba(7, 12, 24, .6); border: 1px solid rgba(185, 194, 208, .14);
@@ -1025,3 +1017,161 @@ body.lightbox-open { overflow: hidden; }
 .closer__act .copy-note { margin-top: 8px; }
 @media (max-width: 479px) { .closer .btn-row .btn { flex: 1 1 100%; } }
 .section--wash .how > div { background: var(--white); }
+
+
+/* =====================================================================
+   Design pass: graphite, warm white and stone. Solid surfaces, real
+   shadows, sentence-case type. No glass, no glow, no facet patterns.
+   ===================================================================== */
+
+/* Type */
+h1, h2 { font-weight: 700; text-transform: none; letter-spacing: -.03em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 4.4rem); line-height: 1.02; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.05; }
+h3 { letter-spacing: -.01em; }
+.eyebrow { color: var(--accent-ink); letter-spacing: .14em; font-size: .78rem; }
+.brand__name { font-weight: 700; text-transform: none; font-size: 1rem; letter-spacing: -.01em; }
+.menu__name, .way h3, .price__name { font-weight: 600; text-transform: none; letter-spacing: -.015em; }
+.menu__name { font-size: clamp(1.15rem, 1.8vw, 1.5rem); }
+.way h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.price__name { font-size: 1rem; }
+.menu__n, .steps__n, .score__big, .price__amt, .detail__price strong, .polish__word { font-weight: 600; letter-spacing: -.03em; }
+.menu__n { font-size: .9rem; letter-spacing: 0; color: var(--ink-soft); }
+.polish__word { text-transform: none; letter-spacing: -.04em; font-weight: 700; }
+.footer-col h2 { letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 819px) { .site-nav ul a { font: 600 clamp(1.5rem, 7vw, 2rem)/1.1 var(--font-display); text-transform: none; letter-spacing: -.02em; } }
+
+/* Buttons: square-shouldered, solid, a small lift only */
+.btn { font-weight: 600; letter-spacing: -.005em; }
+.btn:hover { transform: translateY(-1px); }
+.btn--primary, .btn--primary:hover { box-shadow: none; }
+.btn--secondary { border-color: rgba(0, 0, 0, .16); box-shadow: none; }
+.btn--secondary:hover { border-color: var(--ink); box-shadow: none; }
+.on-dark .btn--primary { background: var(--diamond); color: var(--ink); box-shadow: none; }
+.on-dark .btn--primary:hover { background: var(--white); box-shadow: none; }
+.on-dark .btn--secondary { background: transparent; border-color: rgba(255, 255, 255, .28); box-shadow: none; }
+.on-dark .btn--secondary:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .6); }
+.arrow-btn--sm { border-radius: 6px; }
+
+/* Header: a solid graphite bar that sits above the page */
+.site-header {
+  margin-bottom: 0;
+  background: var(--midnight);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.site-header.is-scrolled { background: var(--midnight); border-bottom-color: rgba(255, 255, 255, .1); box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .6); }
+.site-nav ul { background: transparent; border-color: transparent; box-shadow: none; }
+.nav-pill { background: rgba(255, 255, 255, .09); border-color: transparent; box-shadow: none; }
+.header-ig, .nav-toggle { background: transparent; }
+@media (max-width: 819px) {
+  .site-nav { background: var(--midnight); border-top-color: rgba(255, 255, 255, .08); }
+  .site-nav a[aria-current="page"]::after { background: var(--ice); box-shadow: none; border-radius: 2px; transform: rotate(45deg); }
+}
+
+/* Pages with a dark head no longer need room for a header over them */
+.page-head { padding-top: clamp(56px, 8vw, 110px); }
+
+/* Hero: a light studio, the car on a soft floor */
+.hero--studio {
+  color: var(--ink);
+  min-height: calc(100vh - var(--header-h) - var(--safe-top));
+  min-height: calc(100svh - var(--header-h) - var(--safe-top));
+  padding-top: clamp(36px, 6vh, 72px);
+  background:
+    radial-gradient(70% 55% at 50% 62%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #ECE9E3 0%, #F4F2EE 55%, #E4E0D9 100%);
+}
+.hero--studio h1 { font-size: clamp(2.5rem, 6.4vw, 5.6rem); max-width: 14ch; line-height: .98; letter-spacing: -.045em; }
+.hero__foot { border-top-color: var(--line); }
+.hero__rating { color: var(--ink); }
+.hero--studio .stars { color: #B8892F; }
+.car__toggle { color: var(--ink); background: var(--white); border-color: var(--line); box-shadow: none; }
+.car__toggle:hover { background: var(--white); border-color: var(--ink); }
+.car__icon { fill: var(--ink); }
+.car__hint { color: var(--ink-soft); }
+/* hotspots: small black tags with a plain dot */
+.hot__dot { background: var(--ink); box-shadow: 0 0 0 3px var(--white); }
+.hot__dot::after { border-color: rgba(0, 0, 0, .35); }
+.hot::before { background: rgba(0, 0, 0, .45); }
+.hot.is-below::before { background: rgba(0, 0, 0, .45); }
+.hot__label { background: var(--ink); border-color: var(--ink); box-shadow: none; }
+.hot:hover .hot__label { background: var(--white); border-color: var(--ink); color: var(--ink); }
+.hot:hover .hot__dot { background: var(--accent-ink); }
+
+/* What we do: a plain graphite fill slides across the row */
+.menu__row::before { background: var(--midnight); }
+.menu__row::after { display: none; }
+.menu__row:hover .menu__n, .menu__row:focus-visible .menu__n, .menu__row.is-current .menu__n { color: var(--chrome); }
+.menu__go { border-radius: 6px; border-width: 1px; }
+.menu__row:hover .menu__go, .menu__row:focus-visible .menu__go, .menu__row.is-current .menu__go { background: var(--diamond); border-color: var(--diamond); color: var(--ink); }
+.menu-view { clip-path: none; border-radius: var(--radius); }
+@media (max-width: 899px) { .menu__thumb { clip-path: none; border-radius: 6px; overflow: hidden; } }
+
+/* The polish: matte, swirled grey becomes deep gloss black */
+.polish { background: var(--midnight); }
+.polish__panel { border-radius: var(--radius); border-color: rgba(255, 255, 255, .08); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.polish__layer--dull {
+  background:
+    repeating-radial-gradient(circle at 22% 38%, rgba(255, 255, 255, .06) 0 1px, transparent 1.5px 9px),
+    repeating-radial-gradient(circle at 68% 64%, rgba(255, 255, 255, .05) 0 1px, transparent 1.5px 11px),
+    repeating-radial-gradient(circle at 88% 18%, rgba(255, 255, 255, .045) 0 1px, transparent 1.5px 8px),
+    linear-gradient(180deg, #57554F 0%, #46443F 60%, #3D3B37 100%);
+}
+.polish__layer--dull .polish__word { color: rgba(255, 255, 255, .28); text-shadow: none; }
+.polish__layer--gloss {
+  background:
+    linear-gradient(168deg, transparent 26%, rgba(255, 255, 255, .16) 26.4%, rgba(255, 255, 255, .04) 33%, transparent 33.4%),
+    linear-gradient(180deg, transparent 62%, rgba(255, 255, 255, .1) 64%, rgba(255, 255, 255, .02) 72%, transparent 74%),
+    linear-gradient(180deg, #1A1A1A 0%, #050505 58%, #111111 100%);
+}
+.polish__head::before { background: rgba(255, 255, 255, .85); box-shadow: none; width: 1px; }
+.polish__pad {
+  background:
+    radial-gradient(circle, #1A1A1A 0 15%, #3A3835 16% 22%, transparent 23%),
+    repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0) 0 10deg, rgba(0, 0, 0, .12) 12deg 14deg, rgba(0, 0, 0, 0) 16deg 30deg),
+    radial-gradient(circle, #E9E4DA 0 55%, #D3CCBF 70%, #B9B1A3 100%);
+  box-shadow: 0 0 0 4px #1A1A1A, 0 24px 40px -10px rgba(0, 0, 0, .8);
+}
+
+/* Drop off or mobile */
+.way { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: none; }
+.steps li::after { background: var(--ink); }
+.steps__n { color: var(--ink); }
+.switch__thumb { box-shadow: none; }
+.switch__track { box-shadow: none; border-color: var(--line); }
+
+/* Recent work: plain rectangles */
+.reel__tile picture { clip-path: none; border-radius: var(--radius); }
+.reel__btn { border-radius: 6px; box-shadow: none; border-color: var(--line); }
+.reel__progress span { background: var(--ink); }
+.tag { border-radius: 4px; box-shadow: none; letter-spacing: .12em; }
+
+/* Reviews */
+.score__big { color: var(--white); }
+.quote { background: var(--midnight-raised); border-color: rgba(255, 255, 255, .08); border-radius: var(--radius); box-shadow: none; }
+.quote:hover { border-color: rgba(255, 255, 255, .2); }
+.reviews-band .stars, .score__stars { color: var(--ice); }
+
+/* Prices */
+.price { border-radius: var(--radius); }
+.price:hover { transform: translateY(-4px); }
+.price:hover .price__amt { transform: none; }
+.price::before { background: var(--accent-ink); }
+.price--full::before { background: var(--ice); }
+
+/* Services, contact, work */
+.detail__img, .how > div, .gallery__btn, .pair__side, .contact-card { border-radius: var(--radius); }
+.how li::before { border-radius: 1px; background: var(--accent-ink); }
+.contact-card__icon { border-radius: 6px; }
+.phone { box-shadow: 0 0 0 8px #1C1C1C, 0 0 0 9px rgba(255, 255, 255, .12), var(--shadow-lg); border-color: rgba(255, 255, 255, .12); }
+.phone__bar { background: #1C1C1C; border-color: rgba(255, 255, 255, .08); }
+.bubble--out { background: var(--diamond); color: var(--ink); }
+.bubble--in { background: #2A2A2A; border-color: transparent; }
+.bubble--in.is-dots::before { background: #2A2A2A; border-color: transparent; }
+.lightbox { background: rgba(12, 12, 12, .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lb-btn { border-radius: 6px; }
+.credits { color: var(--chrome); }
+
+/* the drop-off card: heading, then its one line, stacked */
+@media (min-width: 900px) { .way__intro { grid-template-columns: 1fr; } }
+.way__intro p { margin-top: -4px; }
