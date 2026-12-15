@@ -1600,3 +1600,61 @@ h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 .bk-day strong { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; }
 .bk-clock__nums text { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; }
 .bk-field input { font-family: var(--font-body); font-weight: 600; letter-spacing: -.01em; }
+
+/* Social: each network in its own colours */
+.socials { display: grid; gap: 12px; }
+@media (min-width: 640px) { .socials { grid-template-columns: 1fr 1fr; } }
+.social {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 16px;
+  min-height: 92px; padding: 18px 20px; border-radius: var(--radius); color: #FFFFFF; text-decoration: none;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.social--fb { background: #1877F2; }
+.social--ig { background: radial-gradient(circle at 18% 120%, #FDF497 0%, #FDF497 6%, #FD5949 42%, #D6249F 62%, #285AEB 100%); }
+.social::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(0, 0, 0, .12)); }
+.social:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(8, 18, 31, .55); }
+.social__icon { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 12px; background: rgba(255, 255, 255, .18); }
+.social__icon svg { width: 28px; height: 28px; color: #FFFFFF; }
+.social__body { display: grid; min-width: 0; line-height: 1.25; }
+.social__body strong { font-family: var(--font-display); font-weight: 800; font-style: italic; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .01em; }
+.social__body span { font-size: .95rem; font-weight: 500; overflow-wrap: anywhere; }
+.social__go { display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-left: auto; border-radius: 50%; background: #FFFFFF; color: var(--ink); transition: transform .3s var(--ease); }
+.social__go svg { width: 18px; height: 18px; }
+.social:hover .social__go { transform: translateX(3px); }
+.social--ig .social__body span, .social--fb .social__body span { text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+
+/* small brand marks beside the footer and menu links */
+.soc-link { display: inline-flex; align-items: center; gap: 10px; }
+.soc-mark { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; color: #FFFFFF; }
+.soc-mark svg { width: 16px; height: 16px; }
+.soc-mark--fb { background: #1877F2; }
+.soc-mark--ig { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+
+/* the header Instagram button wears Instagram's colours all the time */
+.header-ig { border-color: transparent; color: #FFFFFF; }
+.header-ig::before { opacity: 1; }
+
+/* small phones: the logo keeps its full width, the buttons tighten up */
+.brand { flex: 0 1 auto; min-width: 0; }
+.brand__logo { max-width: none; flex: none; }
+@media (max-width: 419px) {
+  .brand__logo { height: 28px; }
+  .site-header__inner { gap: 6px; }
+  .header-ig { width: 40px; height: 40px; }
+  .header-ig svg { width: 19px; height: 19px; }
+  .header-cta { padding: 8px 14px; min-height: 42px; }
+  .nav-toggle { width: 42px; height: 42px; min-height: 42px; }
+}
+@media (max-width: 349px) { .brand__logo { height: 24px; } }
+.social-block { display: grid; gap: 28px; }
+.social-block > div:first-child h2 { margin: 0; }
+.header-ig svg, .header-ig:hover svg { color: #FFFFFF; fill: none; }
+.social__body span { overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 479px) {
+  .social { gap: 12px; padding: 16px; min-height: 84px; }
+  .social__icon { width: 44px; height: 44px; }
+  .social__icon svg { width: 24px; height: 24px; }
+  .social__body strong { font-size: 1.4rem; }
+  .social__body span { font-size: .86rem; }
+  .social__go { width: 34px; height: 34px; }
+}
