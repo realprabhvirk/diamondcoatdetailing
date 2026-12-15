@@ -6,7 +6,7 @@
   <meta name="format-detection" content="telephone=no">
   <title>Diamond Coat Detailing | Car Detailing in Victoria Point &amp; the Redlands</title>
   <meta name="description" content="Car detailing by hand: interior and exterior detailing, polish, wax and light scratch removal. Drop off in Victoria Point or we come to you across the Redlands. Text 0480 253 451.">
-  <meta name="theme-color" content="#121212">
+  <meta name="theme-color" content="#04101F">
 
   <!-- Open Graph / Twitter. og:url and og:image need the full https:// domain once the site has one. -->
   <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,62..125,800&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
@@ -80,10 +80,7 @@
   <header class="site-header on-dark">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html">
-        <!-- LOGO: awaiting real file — save Jack's Facebook profile picture as images/logo-diamond-coat-badge.png, then uncomment:
-        <img class="brand__logo" src="images/logo-diamond-coat-badge.png" width="44" height="44" alt="">
-        -->
-        <span class="brand__name">Diamond Coat Detailing</span>
+        <picture><source srcset="images/logo-diamond-coat.webp" type="image/webp"><img class="brand__logo" src="images/logo-diamond-coat.png" width="800" height="193" alt="Diamond Coat Detailing"></picture>
       </a>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
@@ -112,18 +109,18 @@
 
   <main id="main">
 
-    <!-- Hero: the showroom. A gloss black car turns in a pale studio,
+    <!-- Hero: the showroom. A blue car turns in a pale studio,
          with Jack's jobs pinned to the parts of the car they're for. -->
     <section class="hero hero--studio" aria-labelledby="hero-title">
       <div class="wrap hero__top">
-        <h1 id="hero-title" data-enter="2">Shine Bright Like a Diamond</h1>
+        <h1 id="hero-title" data-enter="2">Shine Bright <span class="h1-accent">Like a Diamond</span></h1>
       </div>
       <div class="showroom" data-enter="3">
         <div class="car__stage" data-car>
           <!-- 3D: "Ferrari 458 Italia" by vicent091036 (CC BY 4.0), badges removed, repainted. The still below shows first and stays for reduced motion. -->
           <picture class="car__poster">
             <source srcset="images/car-hero-poster.webp" type="image/webp">
-            <img src="images/car-hero-poster.png" width="1600" height="654" fetchpriority="high" alt="A gloss black sports car with dark wheels and yellow brake calipers on a pale studio floor">
+            <img src="images/car-hero-poster.png" width="1600" height="654" fetchpriority="high" alt="A bright blue convertible sports car with dark wheels and yellow brake calipers on a pale studio floor">
           </picture>
         </div>
         <div class="car__bar">
@@ -370,17 +367,30 @@
 
     <!-- Closing band: the two ways to start, the full list is on contact.html -->
     <section class="section section--wash closer" aria-labelledby="closer-title">
-      <div class="wrap closer__inner" data-reveal>
+      <div class="wrap closer__inner closer__inner--phone" data-reveal>
         <div>
           <h2 id="closer-title">Book a detail</h2>
           <p>Text a photo for a price.</p>
-        </div>
-        <div class="closer__act">
-          <div class="btn-row">
-            <a class="btn btn--primary" href="sms:+61480253451" data-sms data-note="closer-note"><span class="btn__label">Text us a photo</span></a>
-            <a class="btn btn--secondary btn--arrow" href="contact.html">Contact us <span class="arrow-btn arrow-btn--sm" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+          <div class="closer__act">
+            <div class="btn-row">
+              <a class="btn btn--primary" href="sms:+61480253451" data-sms data-note="closer-note"><span class="btn__label">Text us a photo</span></a>
+              <a class="btn btn--secondary btn--arrow" href="contact.html">Contact us <span class="arrow-btn arrow-btn--sm" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+            </div>
+            <span class="copy-note" id="closer-note" aria-live="polite"></span>
           </div>
-          <span class="copy-note" id="closer-note" aria-live="polite"></span>
+        </div>
+        <div class="phone on-dark" aria-hidden="true">
+          <div class="phone__bar">
+            <img class="phone__avatar" src="images/logo-mark.png" width="160" height="130" alt="">
+            <span class="phone__who"><strong>Jack</strong><span>Diamond Coat Detailing</span></span>
+          </div>
+          <div class="phone__thread" data-thread>
+            <p class="bubble bubble--out">Hi, can I book a full detail? It’s the blue hatch.</p>
+            <p class="bubble bubble--in">Hey, Jack here. Yep, no worries. A full detail starts from $159.</p>
+            <p class="bubble bubble--out">Saturday at Victoria Point?</p>
+            <p class="bubble bubble--in">Saturday works. I’ll text you the address.</p>
+          </div>
+          <div class="phone__input"><span>Text message</span><span class="phone__send"><svg><use href="#i-arrow"/></svg></span></div>
         </div>
       </div>
     </section>
@@ -407,9 +417,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <!-- LOGO: awaiting real file — uncomment once images/logo-diamond-coat-badge.png is in:
-          <img class="footer-brand__logo" src="images/logo-diamond-coat-badge.png" width="120" height="120" loading="lazy" alt="Diamond Coat Detailing badge logo">
-          -->
+          <picture><source srcset="images/logo-diamond-coat.webp" type="image/webp"><img class="footer-brand__logo" src="images/logo-diamond-coat.png" width="800" height="193" loading="lazy" alt="Diamond Coat Detailing"></picture>
           <p class="footer-brand__name">Diamond Coat Detailing, Victoria Point QLD</p>
         </div>
         <div class="footer-col">

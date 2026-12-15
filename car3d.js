@@ -2,7 +2,7 @@
 // he works on. A still render (images/car-hero-poster.*) shows first and stays for anyone with reduced
 // motion, data saver on, or no WebGL.
 // Model: "Ferrari 458 Italia" by vicent091036, CC BY 4.0 (as shipped with the three.js examples),
-// badges removed; at load it's dressed in gloss black paint, dark wheels, yellow calipers. Its baked floor shadow is models/car-shadow.png.
+// badges removed; at load it's dressed like a blue 488 Spider: bright blue paint, dark wheels, yellow calipers. Its baked floor shadow is models/car-shadow.png.
 import * as THREE from './vendor/three/three.module.min.js';
 import { GLTFLoader } from './vendor/three/GLTFLoader.min.js';
 import { MeshoptDecoder } from './vendor/three/meshopt_decoder.module.js';
@@ -321,7 +321,7 @@ function start() {
 
 // The model's own materials are flat placeholders; set real paint, chrome, glass and rubber by name.
 function paint(car) {
-  const bodyPaint = new THREE.MeshPhysicalMaterial({ name: 'Body_Color', color: 0x0a0a0b, metalness: 0.45, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.02 });
+  const bodyPaint = new THREE.MeshPhysicalMaterial({ name: 'Body_Color', color: 0x1641ac, metalness: 0.7, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.02 });
   // Metallic flake: tiny facets in the base coat tilt the light a little each, so the paint glitters under
   // its clear coat (which stays mirror smooth). The model has no texture map, so the flakes come from position.
   bodyPaint.onBeforeCompile = (sh) => {

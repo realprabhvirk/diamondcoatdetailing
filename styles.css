@@ -1,20 +1,20 @@
 /* Diamond Coat Detailing: one stylesheet for the whole site. */
 
 :root {
-  /* Palette: graphite, warm white, stone. One bronze accent, used sparingly. */
-  --midnight: #121212;   /* dark grounds: header, footer, reviews, polish */
-  --facet: #151515;      /* primary on light: buttons, numbers, prices */
-  --diamond: #F1EEE8;    /* primary on dark: buttons */
-  --ice: #C9A56A;        /* champagne accent on dark: stars, small numbers, focus */
-  --chrome: #A8A49C;     /* secondary text on dark (7.6:1 on graphite) */
-  --wash: #F3F1EC;       /* warm light ground */
+  /* Palette from the logo: deep navy, two blues, white. Cool greys for light grounds. */
+  --midnight: #04101F;   /* the logo's navy: header, footer, reviews, polish */
+  --facet: #0A6FD1;      /* brand blue on light: buttons, prices, links (5.1:1 with white text) */
+  --diamond: #1FA8FF;    /* the logo's bright blue on navy: buttons with navy text (7.3:1) */
+  --ice: #3DB4FF;        /* light blue on navy: stars, small numbers, focus */
+  --chrome: #9AA9BE;     /* secondary text on navy (7.7:1) */
+  --wash: #F2F5F9;       /* cool light ground */
   --white: #FFFFFF;
-  --ink: #151515;
-  --ink-soft: #5C5953;   /* secondary text on light (6.6:1 on wash) */
-  --line: #E1DDD5;
-  --facet-deep: #000000;
-  --midnight-raised: #1C1C1C;
-  --accent-ink: #7A5C2E; /* bronze on light (6.1:1 on wash) */
+  --ink: #08121F;
+  --ink-soft: #4A5567;   /* secondary text on light (7:1 on wash) */
+  --line: #DCE3EC;
+  --facet-deep: #0858A8;
+  --midnight-raised: #0B1A2E;
+  --accent-ink: #0A63BE; /* small blue labels on light (5.6:1 on wash) */
 
   /* Depth: soft, neutral shadows only */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .06), 0 0 0 1px rgba(0, 0, 0, .06);
@@ -1020,7 +1020,7 @@ body.lightbox-open { overflow: hidden; }
 
 
 /* =====================================================================
-   Design pass: graphite, warm white and stone. Solid surfaces, real
+   Design pass: the logo's navy, blue and white. Solid surfaces, real
    shadows, sentence-case type. No glass, no glow, no facet patterns.
    ===================================================================== */
 
@@ -1029,7 +1029,7 @@ h1, h2 { font-weight: 700; text-transform: none; letter-spacing: -.03em; }
 h1 { font-size: clamp(2.2rem, 5.2vw, 4.4rem); line-height: 1.02; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); line-height: 1.05; }
 h3 { letter-spacing: -.01em; }
-.eyebrow { color: var(--accent-ink); letter-spacing: .14em; font-size: .78rem; }
+.eyebrow { color: var(--accent-ink); letter-spacing: .3em; font-size: .78rem; font-style: italic; font-weight: 800; }
 .brand__name { font-weight: 700; text-transform: none; font-size: 1rem; letter-spacing: -.01em; }
 .menu__name, .way h3, .price__name { font-weight: 600; text-transform: none; letter-spacing: -.015em; }
 .menu__name { font-size: clamp(1.15rem, 1.8vw, 1.5rem); }
@@ -1079,12 +1079,17 @@ h3 { letter-spacing: -.01em; }
   padding-top: clamp(36px, 6vh, 72px);
   background:
     radial-gradient(70% 55% at 50% 62%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
-    linear-gradient(180deg, #ECE9E3 0%, #F4F2EE 55%, #E4E0D9 100%);
+    linear-gradient(180deg, #E7ECF2 0%, #F3F6F9 55%, #E1E7EE 100%);
 }
-.hero--studio h1 { font-size: clamp(2.5rem, 6.4vw, 5.6rem); max-width: 14ch; line-height: .98; letter-spacing: -.045em; }
+/* the headline set like the logo's wordmark: heavy, wide, italic, in caps */
+.hero--studio h1 {
+  font-size: clamp(2rem, 5.4vw, 4.8rem); max-width: 16ch; line-height: .98;
+  font-style: italic; font-weight: 800; font-stretch: 115%; text-transform: uppercase; letter-spacing: -.01em;
+}
+.h1-accent { display: block; color: var(--facet); }
 .hero__foot { border-top-color: var(--line); }
 .hero__rating { color: var(--ink); }
-.hero--studio .stars { color: #B8892F; }
+.hero--studio .stars { color: #E8A317; }
 .car__toggle { color: var(--ink); background: var(--white); border-color: var(--line); box-shadow: none; }
 .car__toggle:hover { background: var(--white); border-color: var(--ink); }
 .car__icon { fill: var(--ink); }
@@ -1096,14 +1101,14 @@ h3 { letter-spacing: -.01em; }
 .hot.is-below::before { background: rgba(0, 0, 0, .45); }
 .hot__label { background: var(--ink); border-color: var(--ink); box-shadow: none; }
 .hot:hover .hot__label { background: var(--white); border-color: var(--ink); color: var(--ink); }
-.hot:hover .hot__dot { background: var(--accent-ink); }
+.hot:hover .hot__dot { background: var(--facet); }
 
 /* What we do: a plain graphite fill slides across the row */
 .menu__row::before { background: var(--midnight); }
 .menu__row::after { display: none; }
 .menu__row:hover .menu__n, .menu__row:focus-visible .menu__n, .menu__row.is-current .menu__n { color: var(--chrome); }
 .menu__go { border-radius: 6px; border-width: 1px; }
-.menu__row:hover .menu__go, .menu__row:focus-visible .menu__go, .menu__row.is-current .menu__go { background: var(--diamond); border-color: var(--diamond); color: var(--ink); }
+.menu__row:hover .menu__go, .menu__row:focus-visible .menu__go, .menu__row.is-current .menu__go { background: var(--diamond); border-color: var(--diamond); color: var(--midnight); }
 .menu-view { clip-path: none; border-radius: var(--radius); }
 @media (max-width: 899px) { .menu__thumb { clip-path: none; border-radius: 6px; overflow: hidden; } }
 
@@ -1115,22 +1120,22 @@ h3 { letter-spacing: -.01em; }
     repeating-radial-gradient(circle at 22% 38%, rgba(255, 255, 255, .06) 0 1px, transparent 1.5px 9px),
     repeating-radial-gradient(circle at 68% 64%, rgba(255, 255, 255, .05) 0 1px, transparent 1.5px 11px),
     repeating-radial-gradient(circle at 88% 18%, rgba(255, 255, 255, .045) 0 1px, transparent 1.5px 8px),
-    linear-gradient(180deg, #57554F 0%, #46443F 60%, #3D3B37 100%);
+    linear-gradient(180deg, #4F5661 0%, #3F4651 60%, #363C46 100%);
 }
 .polish__layer--dull .polish__word { color: rgba(255, 255, 255, .28); text-shadow: none; }
 .polish__layer--gloss {
   background:
     linear-gradient(168deg, transparent 26%, rgba(255, 255, 255, .16) 26.4%, rgba(255, 255, 255, .04) 33%, transparent 33.4%),
     linear-gradient(180deg, transparent 62%, rgba(255, 255, 255, .1) 64%, rgba(255, 255, 255, .02) 72%, transparent 74%),
-    linear-gradient(180deg, #1A1A1A 0%, #050505 58%, #111111 100%);
+    linear-gradient(180deg, #0E3A78 0%, #04101F 58%, #0A2A57 100%);
 }
 .polish__head::before { background: rgba(255, 255, 255, .85); box-shadow: none; width: 1px; }
 .polish__pad {
   background:
-    radial-gradient(circle, #1A1A1A 0 15%, #3A3835 16% 22%, transparent 23%),
+    radial-gradient(circle, #04101F 0 15%, #2F3A4A 16% 22%, transparent 23%),
     repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0) 0 10deg, rgba(0, 0, 0, .12) 12deg 14deg, rgba(0, 0, 0, 0) 16deg 30deg),
-    radial-gradient(circle, #E9E4DA 0 55%, #D3CCBF 70%, #B9B1A3 100%);
-  box-shadow: 0 0 0 4px #1A1A1A, 0 24px 40px -10px rgba(0, 0, 0, .8);
+    radial-gradient(circle, #E6ECF3 0 55%, #CCD6E2 70%, #AFBCCC 100%);
+  box-shadow: 0 0 0 4px var(--midnight), 0 24px 40px -10px rgba(0, 0, 0, .8);
 }
 
 /* Drop off or mobile */
@@ -1156,22 +1161,36 @@ h3 { letter-spacing: -.01em; }
 .price { border-radius: var(--radius); }
 .price:hover { transform: translateY(-4px); }
 .price:hover .price__amt { transform: none; }
-.price::before { background: var(--accent-ink); }
+.price::before { background: var(--facet); }
 .price--full::before { background: var(--ice); }
 
 /* Services, contact, work */
 .detail__img, .how > div, .gallery__btn, .pair__side, .contact-card { border-radius: var(--radius); }
-.how li::before { border-radius: 1px; background: var(--accent-ink); }
+.how li::before { border-radius: 1px; background: var(--facet); }
 .contact-card__icon { border-radius: 6px; }
-.phone { box-shadow: 0 0 0 8px #1C1C1C, 0 0 0 9px rgba(255, 255, 255, .12), var(--shadow-lg); border-color: rgba(255, 255, 255, .12); }
-.phone__bar { background: #1C1C1C; border-color: rgba(255, 255, 255, .08); }
+.phone { box-shadow: 0 0 0 8px var(--midnight-raised), 0 0 0 9px rgba(255, 255, 255, .12), var(--shadow-lg); border-color: rgba(255, 255, 255, .12); }
+.phone__bar { background: var(--midnight-raised); border-color: rgba(255, 255, 255, .08); }
 .bubble--out { background: var(--diamond); color: var(--ink); }
-.bubble--in { background: #2A2A2A; border-color: transparent; }
-.bubble--in.is-dots::before { background: #2A2A2A; border-color: transparent; }
-.lightbox { background: rgba(12, 12, 12, .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bubble--in { background: #15263D; border-color: transparent; }
+.bubble--in.is-dots::before { background: #15263D; border-color: transparent; }
+.lightbox { background: rgba(4, 16, 31, .95); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .lb-btn { border-radius: 6px; }
 .credits { color: var(--chrome); }
 
 /* the drop-off card: heading, then its one line, stacked */
 @media (min-width: 900px) { .way__intro { grid-template-columns: 1fr; } }
 .way__intro p { margin-top: -4px; }
+
+/* Logo */
+.brand__logo { width: auto; height: 46px; border-radius: 0; }
+@media (max-width: 559px) { .brand__logo { height: 34px; } }
+.footer-brand__logo { width: min(280px, 100%); height: auto; border-radius: 0; margin-bottom: 18px; }
+.footer-col h2 { color: var(--ice); font-style: italic; font-weight: 800; letter-spacing: .3em; }
+.phone__avatar { width: 40px; height: 40px; object-fit: contain; padding: 5px; border-radius: 50%; background: var(--midnight); box-shadow: 0 0 0 1px rgba(61, 180, 255, .35); }
+.on-dark .phone .bubble--out, .bubble--out { color: var(--midnight); }
+
+/* Home: Book a detail, beside the conversation */
+.closer__inner--phone { align-items: center; }
+.closer__inner--phone .closer__act { margin-top: 28px; }
+@media (min-width: 900px) { .closer__inner--phone { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); } }
+.phone .bubble--in:not(.is-dots) { color: #F2F5F9; }
