@@ -1761,3 +1761,41 @@ h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
   .talk__inner .iphone-wrap { width: min(300px, calc((100svh - var(--header-h) - 250px) * .4613), 100%); }
 }
 .contact .iphone-wrap { width: min(320px, 100%); }
+
+/* Hero captions: no box, no numbers. A blue rule, the job in the headline type, one plain line under it,
+   on a soft studio-white fade so it reads over the car. */
+.car-seq .hero__pin::after {
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 38%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(238, 242, 246, 0) 0%, rgba(238, 242, 246, .82) 55%, rgba(238, 242, 246, .96) 100%);
+  opacity: calc(1 - var(--intro, 1)); transition: opacity .3s var(--ease);
+}
+.car-seq .seq { bottom: clamp(30px, 6vh, 64px); width: min(560px, calc(100% - 2 * var(--gutter))); }
+.seq__step {
+  display: block; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink);
+  opacity: 1; transform: none; transition: none; pointer-events: none;
+}
+.seq__step::before {
+  content: ""; display: block; width: 56px; height: 3px; margin-bottom: 16px; background: var(--facet);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.7, 0, .2, 1);
+}
+.seq__step strong, .seq__step span {
+  display: block; clip-path: inset(0 0 100% 0); transform: translateY(.4em);
+  transition: clip-path .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+.seq__step strong {
+  font-family: var(--font-display); font-style: italic; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: .92; letter-spacing: .005em; color: var(--ink);
+}
+.seq__step span:last-child { margin-top: 10px; color: var(--ink-soft); font-size: 1.05rem; font-weight: 500; transition-delay: .12s; }
+.seq__step.is-on::before { transform: none; transition-delay: .05s; }
+.seq__step.is-on strong, .seq__step.is-on span { clip-path: inset(-10% -10% -10% -10%); transform: none; }
+.seq__step.is-on strong { transition-delay: .12s; }
+.seq__step.is-on span:last-child { transition-delay: .24s; }
+/* leaving: it wipes away quickly, upward */
+.seq__step:not(.is-on) strong, .seq__step:not(.is-on) span { transition-duration: .35s; transition-delay: 0s; }
+@media (max-width: 639px) {
+  .car-seq .seq { bottom: 22px; }
+  .seq__step strong { font-size: clamp(2rem, 10vw, 2.6rem); }
+  .seq__step span:last-child { font-size: .98rem; margin-top: 6px; }
+  .seq__step::before { width: 40px; margin-bottom: 12px; }
+}
