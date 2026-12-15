@@ -1,8 +1,7 @@
 /*
   Diamond Coat Detailing. The text conversation with Jack, on a phone.
-  On the home page it's tied to scrolling: the section pins, the customer's message types itself into the
-  field, sends, Jack's typing dots show, his reply lands, and so on, one beat per stretch of scroll.
-  Scroll back up and it rewinds. Elsewhere (contact page) it plays once when it comes into view.
+  Scroll down to it and it plays by itself: the customer's message types into the field, sends, Jack's
+  typing dots show, his reply lands, and so on. Scroll up and it plays backwards the same way.
   With reduced motion, or without JavaScript, the whole conversation simply shows.
 */
 (function () {
@@ -18,9 +17,6 @@
     var receipt = thread.querySelector('[data-imsg-receipt]');
     var draft = phone.querySelector('[data-imsg-draft]');
     var field = phone.querySelector('.imsg__field');
-    var track = thread.closest('[data-imsg-track]');
-    var pin = track && track.querySelector('[data-imsg-pin]');
-    if (track) document.documentElement.classList.add('imsg-seq');
     phone.classList.add('is-live');
 
     // one stretch of the timeline per message: a sent one types out first (70%), then sends;
@@ -40,7 +36,14 @@
       var key = shown + '|' + text.length + '|' + dots;
       if (key === last) return;
       last = key;
-      bubbles.forEach(function (b, k) { b.classList.toggle('is-on', k < shown); });
+      bubbles.forEach(function (b, k) {
+        var on = k < shown, was = b.classList.contains('is-on');
+        b.classList.toggle('is-on', on);
+        if (was && !on) { // unsent: shrink back out instead of vanishing
+          b.classList.add('is-leaving');
+          setTimeout(function () { if (!b.classList.contains('is-on')) b.classList.remove('is-leaving'); }, 240);
+        } else if (on) b.classList.remove('is-leaving');
+      });
       draft.textContent = text;
       field.classList.toggle('has-draft', text.length > 0);
       // the receipt sits under the latest message sent: Delivered, then Read once Jack's on it
@@ -57,31 +60,29 @@
     }
     render(0);
 
-    if (track && pin) {
-      // scroll drives it
-      var raf = 0;
-      var measure = function () {
-        raf = 0;
-        var r = track.getBoundingClientRect(), span = track.offsetHeight - pin.offsetHeight;
-        render(span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1);
-      };
-      var onScroll = function () { if (!raf) raf = requestAnimationFrame(measure); };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      measure();
-    } else {
-      // plays once, about nine seconds, when it comes into view
-      var io = new IntersectionObserver(function (en) {
-        if (!en[0].isIntersecting) return;
-        io.disconnect();
-        var t0 = performance.now();
-        (function step(now) {
-          var p = Math.min(1, (now - t0) / 9000);
-          render(p);
-          if (p < 1) requestAnimationFrame(step);
-        })(t0);
-      }, { threshold: 0.45 });
-      io.observe(phone);
+    // Plays by itself, about eight seconds. A scroll down while the phone is on screen starts it;
+    // a scroll up plays it backwards at the same pace, back to an empty thread.
+    var DUR = 8000, p = 0, goal = 0, raf = 0, prev = 0, lastY = window.scrollY;
+    function tick(now) {
+      var dt = prev ? Math.min(64, now - prev) : 16;
+      prev = now;
+      p = goal > p ? Math.min(goal, p + dt / DUR) : Math.max(goal, p - dt / DUR);
+      render(p);
+      raf = p === goal ? 0 : requestAnimationFrame(tick);
+      if (!raf) prev = 0;
     }
+    function go(g) { if (g === goal) return; goal = g; if (!raf) raf = requestAnimationFrame(tick); }
+    function visible() {
+      var r = phone.getBoundingClientRect();
+      return r.bottom > innerHeight * 0.2 && r.top < innerHeight * 0.8;
+    }
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, dy = y - lastY;
+      if (Math.abs(dy) < 6) return;
+      lastY = y;
+      if (visible()) go(dy > 0 ? 1 : 0);
+    }, { passive: true });
+    // already on screen when the page opens (the contact page): just play it
+    requestAnimationFrame(function () { if (visible()) go(1); });
   });
 })();

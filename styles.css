@@ -1744,20 +1744,15 @@ h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
 .iphone.is-live .imsg__b--out.is-on { transform-origin: 100% 100%; }
 .iphone.is-live .imsg__b--in.is-on { transform-origin: 0 100%; }
 @keyframes imsg-in { from { opacity: 0; transform: translateY(.8em) scale(.7); } }
+.iphone.is-live .imsg__b.is-leaving:not(.is-on) { display: block; animation: imsg-out .22s cubic-bezier(.5, 0, .75, 0) both; }
+.iphone.is-live .imsg__b--out.is-leaving { transform-origin: 100% 100%; }
+.iphone.is-live .imsg__b--in.is-leaving { transform-origin: 0 100%; }
+@keyframes imsg-out { to { opacity: 0; transform: translateY(.8em) scale(.7); } }
 .iphone:not(.is-live) .imsg__receipt { display: none; }
 
-/* home page: the section pins while the conversation plays out */
 .talk__pin { display: contents; }
-.imsg-seq .talk { height: 330vh; padding: 0; }
-.imsg-seq .talk__pin {
-  position: sticky; top: calc(var(--header-h) + var(--safe-top)); display: flex; align-items: center;
-  height: calc(100vh - var(--header-h) - var(--safe-top)); height: calc(100svh - var(--header-h) - var(--safe-top));
-  padding: clamp(16px, 3vh, 40px) 0;
-}
 .talk__inner .iphone-wrap { width: min(330px, calc((100svh - var(--header-h) - 80px) * .4613), 100%); }
 @media (max-width: 899px) {
-  .imsg-seq .talk__inner { gap: 18px; }
-  .imsg-seq .talk__inner .closer__act { margin-top: 14px; }
   .talk__inner .iphone-wrap { width: min(300px, calc((100svh - var(--header-h) - 250px) * .4613), 100%); }
 }
 .contact .iphone-wrap { width: min(320px, 100%); }
