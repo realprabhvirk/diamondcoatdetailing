@@ -28,8 +28,8 @@
   --glass-hi: 0 0 0 0 transparent;
   --glass-blur: none;
 
-  --font-display: "Archivo", system-ui, sans-serif;
-  --font-body: "Archivo", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
 
   --wrap: 1200px;
   --gutter: clamp(20px, 5vw, 40px);
@@ -1560,3 +1560,43 @@ html.bk-open { overflow: hidden; }
   .bk-time-copy .bk-hint { margin-top: 8px; }
   .bk-clock { width: min(72vw, 40vh); }
 }
+
+
+/* =====================================================================
+   Type: Barlow Condensed for headings and numbers (road-sign roots, sits with the italic logo),
+   Barlow for everything you read. Set last so it wins over the passes above.
+   ===================================================================== */
+body { font-family: var(--font-body); font-weight: 400; letter-spacing: .005em; }
+h1, h2, .polish__word, .bk-q, .bk-time, .menu__n, .steps__n, .score__big, .price__amt, .detail__price strong, .seq__n {
+  font-family: var(--font-display); font-stretch: normal;
+}
+h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: .004em; line-height: .94; }
+h1 { font-size: clamp(2.8rem, 6.2vw, 5.4rem); }
+h2 { font-size: clamp(2.2rem, 4.4vw, 3.7rem); }
+h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+/* the hero and the booking questions lean like the wordmark */
+.hero--studio h1, .bk-q {
+  font-family: var(--font-display); font-style: italic; font-weight: 800; font-stretch: normal;
+  letter-spacing: .005em; line-height: .9;
+}
+.hero--studio h1 { font-size: clamp(3rem, 7.6vw, 6.6rem); max-width: 14ch; }
+.bk-q { font-size: clamp(2.8rem, 8vw, 6.4rem); }
+.bk-time { font-weight: 800; font-style: italic; font-size: clamp(3.4rem, 9vw, 6.4rem); letter-spacing: .01em; }
+.polish__word { font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .005em; line-height: .9; font-size: clamp(2.6rem, 7vw, 6.4rem); }
+.score__big { font-weight: 800; letter-spacing: 0; }
+.price__amt, .detail__price strong { font-weight: 700; letter-spacing: .01em; }
+.menu__n, .steps__n { font-weight: 700; letter-spacing: .02em; }
+.steps__n { font-size: clamp(2.8rem, 5vw, 4rem); }
+/* small labels: plain, spaced caps */
+.eyebrow, .bk-eyebrow, .footer-col h2, .tag, .seq__n, .bk-svc__n {
+  font-family: var(--font-body); font-style: normal; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+}
+.eyebrow, .bk-eyebrow { font-size: .78rem; }
+.menu__name, .way h3, .price__name { font-family: var(--font-body); font-weight: 600; letter-spacing: -.005em; text-transform: none; }
+.btn, .bk-next, .bk-go { font-family: var(--font-body); font-weight: 600; letter-spacing: .01em; }
+.site-nav a { font-family: var(--font-body); font-weight: 500; }
+@media (max-width: 819px) { .site-nav ul a { font: 700 clamp(1.8rem, 8vw, 2.4rem)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .01em; } }
+.bk-car > span, .bk-svc strong, .bk-opt strong, .seq__step strong { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
+.bk-day strong { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; }
+.bk-clock__nums text { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; }
+.bk-field input { font-family: var(--font-body); font-weight: 600; letter-spacing: -.01em; }
