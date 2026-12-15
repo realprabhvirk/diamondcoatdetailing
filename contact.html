@@ -109,19 +109,36 @@
             <li><a class="contact-card" href="https://www.facebook.com/p/Diamond-Coat-Detailing-61585156201985/"><span class="contact-card__icon contact-card__icon--fb"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><span class="contact-card__body"><span class="contact-card__label">Facebook</span><span class="contact-card__value">Diamond Coat Detailing</span></span></a></li>
           </ul>
         </div>
-        <div class="phone on-dark" aria-hidden="true">
-          <div class="phone__bar">
-            <img class="phone__avatar" src="images/logo-mark.png" width="160" height="130" alt="">
-            <span class="phone__who"><strong>Jack</strong><span>Diamond Coat Detailing</span></span>
+        <div class="iphone-wrap" aria-hidden="true">
+          <div class="iphone">
+            <span class="iphone__key iphone__key--action"></span><span class="iphone__key iphone__key--up"></span><span class="iphone__key iphone__key--down"></span><span class="iphone__key iphone__key--power"></span>
+            <div class="iphone__screen">
+              <div class="iphone__status">
+                <span class="iphone__time">9:41</span>
+                <span class="iphone__island"></span>
+                <span class="iphone__icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l1.6-1.6a8.8 8.8 0 0 0-12.4 0zM.2 3.6a11 11 0 0 1 15.6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2.2" y="2.2" width="19.6" height="7.6" rx="1.8"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".4"/></svg></span>
+              </div>
+              <div class="imsg__head">
+                <svg class="imsg__back" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="imsg__contact"><span class="imsg__avatar"><img src="images/logo-mark.png" width="160" height="130" alt=""></span><span class="imsg__name">Jack<svg viewBox="0 0 8 12"><path d="M2 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                <svg class="imsg__video" viewBox="0 0 28 18"><rect x="1" y="2" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 7 6-4v12l-6-4z" fill="currentColor"/></svg>
+              </div>
+              <div class="imsg__thread" data-imsg>
+                <p class="imsg__stamp"><b>iMessage</b><br>Today 9:41 am</p>
+                <p class="imsg__b imsg__b--out">Hi, can I book a full detail? It’s the blue hatch.</p>
+                <p class="imsg__b imsg__b--in">Hey, Jack here. Yep, no worries. A full detail starts from $159.</p>
+                <p class="imsg__b imsg__b--out">Saturday at Victoria Point?</p>
+                <p class="imsg__b imsg__b--in">Saturday works. I’ll text you the address.</p>
+                <p class="imsg__receipt" data-imsg-receipt>Read 9:43 am</p>
+                <p class="imsg__typing" data-imsg-typing><span></span><span></span><span></span></p>
+              </div>
+              <div class="imsg__bar">
+                <span class="imsg__plus"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="imsg__field"><span class="imsg__draft" data-imsg-draft></span><span class="imsg__ph">iMessage</span><span class="imsg__send"><svg viewBox="0 0 14 14"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+              </div>
+              <span class="iphone__home"></span>
+            </div>
           </div>
-          <div class="phone__thread" data-thread>
-            <p class="bubble bubble--out">Hi, can I book a full detail? It’s the blue hatch.</p>
-            <p class="bubble bubble--in">Hey, Jack here. Yep, no worries. A full detail starts from $159.</p>
-            <p class="bubble bubble--out">Saturday at Victoria Point?</p>
-            <p class="bubble bubble--in">Saturday works. I’ll text you the address.</p>
-          </div>
-          <div class="phone__input"><span>Text message</span><span class="phone__send"><svg><use href="#i-arrow"/></svg></span></div>
-        </div>
         </div>
       </div>
     </section>
@@ -183,5 +200,6 @@
 
   <script src="main.js"></script>
   <script src="book.js" defer></script>
+  <script src="imsg.js" defer></script>
 </body>
 </html>

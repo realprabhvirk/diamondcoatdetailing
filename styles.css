@@ -1658,3 +1658,106 @@ h3 { font-family: var(--font-body); font-weight: 600; letter-spacing: 0; }
   .social__body span { font-size: .86rem; }
   .social__go { width: 34px; height: 34px; }
 }
+
+/* =====================================================================
+   The conversation with Jack (imsg.js): iMessage on an iPhone 14 Pro, space black.
+   Everything inside scales with the phone's width (16px = a 393px-wide screen).
+   ===================================================================== */
+.iphone-wrap { container-type: inline-size; width: min(330px, 100%); margin-inline: auto; }
+.iphone {
+  --ios-blue: #0A7CFF; --ios-grey: #E9E9EB; --ios-text: #000000; --ios-sub: #8A8A8E;
+  position: relative; font-size: 4.07cqi; width: 100%; aspect-ratio: 393 / 852; padding: .62em; border-radius: 3.6em;
+  background: linear-gradient(145deg, #5A5A60 0%, #2E2E33 18%, #1B1B1F 50%, #2E2E33 82%, #4C4C52 100%);
+  box-shadow:
+    inset 0 0 0 .1em #77777D, inset 0 0 0 .26em #1A1A1D, inset 0 0 0 .62em #050505,
+    0 3em 5em -2.2em rgba(8, 18, 31, .55), 0 1.2em 2em -1em rgba(8, 18, 31, .35);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; letter-spacing: -.01em;
+}
+.iphone__key { position: absolute; width: .26em; border-radius: .2em; background: linear-gradient(90deg, #1F1F23, #55555B); }
+.iphone__key--action { left: -.22em; top: 7.2em; height: 2.1em; }
+.iphone__key--up { left: -.22em; top: 11em; height: 4em; }
+.iphone__key--down { left: -.22em; top: 15.9em; height: 4em; }
+.iphone__key--power { right: -.22em; top: 12.6em; height: 6.2em; transform: scaleX(-1); }
+.iphone__screen {
+  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  border-radius: 3em; background: #FFFFFF; color: var(--ios-text);
+}
+.iphone__status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 3.3em; padding: .3em 1.9em 0 2.3em; flex: none; }
+.iphone__time { font-weight: 600; font-size: 1.05em; letter-spacing: -.01em; }
+.iphone__island { position: absolute; left: 50%; top: .7em; width: 7.7em; height: 2.3em; margin-left: -3.85em; border-radius: 1.2em; background: #000000; }
+.iphone__icons { display: inline-flex; align-items: center; gap: .32em; }
+.iphone__icons svg { height: .72em; width: auto; fill: currentColor; color: var(--ios-text); }
+.iphone__icons svg:last-child { height: .78em; }
+.iphone__home { position: absolute; left: 50%; bottom: .5em; width: 8.4em; height: .3em; margin-left: -4.2em; border-radius: .2em; background: #000000; }
+
+.imsg__head {
+  position: relative; display: grid; grid-template-columns: 2.4em 1fr 2.4em; align-items: start; flex: none;
+  padding: .2em .9em .55em; background: rgba(249, 249, 249, .94); border-bottom: .06em solid rgba(0, 0, 0, .12);
+}
+.imsg__back { width: .7em; height: 1.2em; margin-top: 1em; color: var(--ios-blue); }
+.imsg__video { width: 1.6em; height: 1.1em; margin-top: 1.05em; justify-self: end; color: var(--ios-blue); }
+.imsg__contact { display: grid; justify-items: center; gap: .2em; }
+.imsg__avatar { display: grid; place-items: center; width: 3.3em; height: 3.3em; border-radius: 50%; background: linear-gradient(180deg, #0F2547, #04101F); }
+.imsg__avatar img { width: 72%; height: auto; }
+.imsg__name { display: inline-flex; align-items: center; gap: .2em; font-size: .72em; color: var(--ios-text); }
+.imsg__name svg { width: .55em; height: .8em; color: var(--ios-sub); }
+
+.imsg__thread { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: .3em; min-height: 0; overflow: hidden; padding: .8em 1em .6em; }
+.imsg__stamp { margin: 0 0 .5em; align-self: center; text-align: center; color: var(--ios-sub); font-size: .7em; line-height: 1.35; max-width: none; }
+.imsg__stamp b { font-weight: 600; }
+.imsg__b {
+  position: relative; max-width: 76%; margin: 0 0 .25em; padding: .42em .78em .46em; border-radius: 1.15em;
+  font-size: 1.02em; line-height: 1.3; letter-spacing: -.012em;
+}
+.imsg__b--out { align-self: flex-end; background: var(--ios-blue); color: #FFFFFF; }
+.imsg__b--in { align-self: flex-start; background: var(--ios-grey); color: var(--ios-text); }
+/* the little tails */
+.imsg__b::before, .imsg__b::after { content: ""; position: absolute; bottom: 0; height: 1.1em; }
+.imsg__b--out::before { right: -.42em; width: 1.1em; background: var(--ios-blue); border-bottom-left-radius: .9em .8em; }
+.imsg__b--out::after { right: -.62em; width: .62em; background: #FFFFFF; border-bottom-left-radius: .55em; }
+.imsg__b--in::before { left: -.42em; width: 1.1em; background: var(--ios-grey); border-bottom-right-radius: .9em .8em; }
+.imsg__b--in::after { left: -.62em; width: .62em; background: #FFFFFF; border-bottom-right-radius: .55em; }
+.imsg__receipt { align-self: flex-end; margin: -.2em .2em .35em 0; color: var(--ios-sub); font-size: .66em; font-weight: 500; max-width: none; }
+.imsg__typing { display: none; align-self: flex-start; gap: .25em; margin: 0 0 .25em; padding: .72em .85em; border-radius: 1.15em; background: var(--ios-grey); position: relative; }
+.imsg__typing::before { content: ""; position: absolute; left: -.18em; bottom: -.12em; width: .55em; height: .55em; border-radius: 50%; background: var(--ios-grey); }
+.imsg__typing span { width: .5em; height: .5em; border-radius: 50%; background: #8E8E93; animation: imsg-dot 1.2s infinite ease-in-out; }
+.imsg__typing span:nth-child(2) { animation-delay: .15s; } .imsg__typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes imsg-dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-.12em); } }
+
+.imsg__bar { display: flex; align-items: center; gap: .55em; flex: none; padding: .35em .8em 1.7em; }
+.imsg__plus { display: grid; place-items: center; flex: none; width: 1.95em; height: 1.95em; border-radius: 50%; background: #E9E9EB; color: #8A8A8E; }
+.imsg__plus svg { width: .8em; height: .8em; }
+.imsg__field { position: relative; flex: 1; display: flex; align-items: center; min-height: 2.1em; padding: .3em 2.3em .3em .8em; border: .07em solid #C7C7CC; border-radius: 1.1em; font-size: 1em; line-height: 1.25; }
+.imsg__ph { color: #B6B6BB; }
+.imsg__draft { color: var(--ios-text); }
+.imsg__draft:empty { display: none; }
+.imsg__field.has-draft .imsg__ph { display: none; }
+.imsg__field.has-draft .imsg__draft::after { content: ""; display: inline-block; width: .1em; height: 1.05em; margin-left: .05em; vertical-align: -.15em; background: var(--ios-blue); animation: caret .9s steps(1) infinite; }
+.imsg__send { position: absolute; right: .22em; bottom: .2em; display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--ios-blue); color: #FFFFFF; opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.imsg__send svg { width: .85em; height: .85em; }
+.imsg__field.has-draft .imsg__send { opacity: 1; transform: none; }
+
+/* live: messages appear as the timeline reaches them */
+.iphone.is-live .imsg__b:not(.is-on), .iphone.is-live .imsg__receipt:not(.is-on) { display: none; }
+.iphone.is-live .imsg__typing.is-on { display: inline-flex; animation: imsg-in .3s cubic-bezier(.3, 1.4, .5, 1) both; transform-origin: 0 100%; }
+.iphone.is-live .imsg__b.is-on { animation: imsg-in .42s cubic-bezier(.3, 1.4, .5, 1) both; }
+.iphone.is-live .imsg__b--out.is-on { transform-origin: 100% 100%; }
+.iphone.is-live .imsg__b--in.is-on { transform-origin: 0 100%; }
+@keyframes imsg-in { from { opacity: 0; transform: translateY(.8em) scale(.7); } }
+.iphone:not(.is-live) .imsg__receipt { display: none; }
+
+/* home page: the section pins while the conversation plays out */
+.talk__pin { display: contents; }
+.imsg-seq .talk { height: 330vh; padding: 0; }
+.imsg-seq .talk__pin {
+  position: sticky; top: calc(var(--header-h) + var(--safe-top)); display: flex; align-items: center;
+  height: calc(100vh - var(--header-h) - var(--safe-top)); height: calc(100svh - var(--header-h) - var(--safe-top));
+  padding: clamp(16px, 3vh, 40px) 0;
+}
+.talk__inner .iphone-wrap { width: min(330px, calc((100svh - var(--header-h) - 80px) * .4613), 100%); }
+@media (max-width: 899px) {
+  .imsg-seq .talk__inner { gap: 18px; }
+  .imsg-seq .talk__inner .closer__act { margin-top: 14px; }
+  .talk__inner .iphone-wrap { width: min(300px, calc((100svh - var(--header-h) - 250px) * .4613), 100%); }
+}
+.contact .iphone-wrap { width: min(320px, 100%); }
