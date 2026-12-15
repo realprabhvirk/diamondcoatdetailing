@@ -1,5 +1,5 @@
 /*
-  Diamond Coat Detailing — one script for the whole site.
+  Diamond Coat Detailing. One script for the whole site.
 
   NO CONTACT FORM, NO BACKEND. Contact is tap-to-text (sms:+61480253451), tap-to-call
   (tel:+61480253451), mailto:diamondcoatdetails@gmail.com and the Facebook page link.
