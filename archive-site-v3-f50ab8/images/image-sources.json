@@ -1,0 +1,186 @@
+{
+  "status": "STAND-IN SET. Facebook (facebook.com and its image CDN) could not be reached from the build environment, so none of Jack's own job photos or his real logo are in yet. Every photo below is licensed stock standing in until Jack's own photos replace it (open item 14). Replace file-for-file and keep the kebab-case names describing what the new photo actually shows.",
+  "logo": {
+    "filename": "logo-diamond-coat-badge.png",
+    "status": "MISSING - awaiting the real file from Jack's Facebook profile picture. Header, footer and favicon slots are commented out with <!-- LOGO: awaiting real file -->.",
+    "source": "https://www.facebook.com/p/Diamond-Coat-Detailing-61585156201985/ (profile photo)"
+  },
+  "favicons": {
+    "status": "MISSING - generate favicon.png (32px) and apple-touch-icon.png (180px) from logo-diamond-coat-badge.png once it is in."
+  },
+  "images": [
+    {
+      "filename": "gloved-hand-buffing-dark-bonnet-microfibre.jpg",
+      "webp": "gloved-hand-buffing-dark-bonnet-microfibre.webp",
+      "shows": "A gloved hand buffing the bonnet of a dark car with a green microfibre cloth, headlight in frame.",
+      "used_on": [
+        "index.html (hero, Open Graph image)",
+        "services.html (full detail)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:Auto_detailing_portland.jpg",
+      "author": "Squeegeedetailofficial",
+      "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0 (attribution required; resized)"
+    },
+    {
+      "filename": "dual-action-polisher-on-dark-paint.jpg",
+      "webp": "dual-action-polisher-on-dark-paint.webp",
+      "shows": "Two hands guiding a dual-action polisher with a foam pad across dark paint.",
+      "used_on": [
+        "index.html (what he does)",
+        "services.html (cut, polish & buff)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:Lucidatura_Veicolo_Auto_Detailing.jpg",
+      "author": "Harrycapta",
+      "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0 (attribution required; cropped to 4:5)"
+    },
+    {
+      "filename": "gloved-hand-wiping-wet-car-glass.jpg",
+      "webp": "gloved-hand-wiping-wet-car-glass.webp",
+      "shows": "A black-gloved hand working a pad over the wet window and paint of a dark car.",
+      "used_on": [
+        "index.html (what he does - clay bar)",
+        "services.html (clay bar)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:AZ_Auto_Detailing.jpg",
+      "author": "AZ Auto Detailing",
+      "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0 (attribution required). NOTE: the required credit names another detailer - replace this one first."
+    },
+    {
+      "filename": "hand-spraying-cleaner-on-dashboard.jpg",
+      "webp": "hand-spraying-cleaner-on-dashboard.webp",
+      "shows": "A hand spraying interior cleaner over a car's steering wheel and instrument cluster.",
+      "used_on": [
+        "index.html (recent work)",
+        "services.html (interior)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:Driver_sanitizes_car_interior_with_spray_while_inside_a_vehicle.jpg",
+      "author": "Shixart1985",
+      "licence": "CC BY 2.0 - https://creativecommons.org/licenses/by/2.0 (attribution required; cropped to 4:5)"
+    },
+    {
+      "filename": "wiping-down-leather-back-seat.jpg",
+      "webp": "wiping-down-leather-back-seat.webp",
+      "shows": "A hand wiping the black leather seat back and console of a car with a blue cloth.",
+      "used_on": [
+        "index.html (what he does - stain & shampoo)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:Cleaning_interior.jpg",
+      "author": "Juanacosta84",
+      "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0 (attribution required; cropped to remove a printed shirt logo)"
+    },
+    {
+      "filename": "hand-washing-dark-sedan-with-sponge.jpg",
+      "webp": "hand-washing-dark-sedan-with-sponge.webp",
+      "shows": "A soapy sponge being worked over the front of a dark sedan covered in wash suds.",
+      "used_on": [
+        "index.html (what he does - exterior)",
+        "services.html (exterior wash & wax)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://images.unsplash.com/photo-1607860108855-64acf2078ed9",
+      "author": "Unsplash contributor (confirm name on the Unsplash photo page)",
+      "licence": "Unsplash License - https://unsplash.com/license (no attribution required; cropped to remove a product-branded bucket)"
+    },
+    {
+      "filename": "pressure-washing-convertible-on-wash-bay.jpg",
+      "webp": "pressure-washing-convertible-on-wash-bay.webp",
+      "shows": "A man pressure-rinsing a dark convertible on a concrete wash bay; number plate blurred.",
+      "used_on": [
+        "index.html (recent work)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://images.unsplash.com/photo-1552930294-6b595f4c2974",
+      "author": "Unsplash contributor (confirm name on the Unsplash photo page)",
+      "licence": "Unsplash License - https://unsplash.com/license (no attribution required; number plate blurred)"
+    },
+    {
+      "filename": "blue-hatchback-rinse-in-driveway.jpg",
+      "webp": "blue-hatchback-rinse-in-driveway.webp",
+      "shows": "A blue hatchback being rinsed with a pressure-washer wand in a residential driveway.",
+      "used_on": [
+        "index.html (recent work)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:Car_washing_activity_at_a_residential_driveway.jpg",
+      "author": "Shixart1985",
+      "licence": "CC BY 2.0 - https://creativecommons.org/licenses/by/2.0 (attribution required)"
+    },
+    {
+      "filename": "ute-cabin-fabric-seats-after-vacuum.jpg",
+      "webp": "ute-cabin-fabric-seats-after-vacuum.webp",
+      "shows": "The cleaned cabin of an older ute: grey fabric bench seats, carpet and dash, door open.",
+      "used_on": [
+        "index.html (what he does - interior)",
+        "services.html (interior)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:How_clean%3F!_(27069199242).jpg",
+      "author": "Riley from Christchurch, New Zealand",
+      "licence": "CC BY 2.0 - https://creativecommons.org/licenses/by/2.0 (attribution required)"
+    },
+    {
+      "filename": "foam-wash-silver-sedan-pressure-washer.jpg",
+      "webp": "foam-wash-silver-sedan-pressure-washer.webp",
+      "shows": "A man rinsing a foam-covered silver sedan with a pressure washer in a car park.",
+      "used_on": [
+        "index.html (recent work slideshow)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:Mobile_Wash_partner_washing_a_car.jpg",
+      "author": "Juanacosta84",
+      "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0 (attribution required; resized)"
+    },
+    {
+      "filename": "water-beading-on-polished-red-roof.jpg",
+      "webp": "water-beading-on-polished-red-roof.webp",
+      "shows": "Round water beads on the polished roof of a red car.",
+      "used_on": [
+        "index.html (recent work slideshow)",
+        "work.html (gallery)"
+      ],
+      "type": "stand-in (licensed stock)",
+      "source": "https://commons.wikimedia.org/wiki/File:Raindrops_on_a_well-polished_car_roof.jpg",
+      "author": "Kotivalo",
+      "licence": "CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0 (attribution required; resized)"
+    }
+  ],
+  "wanted_from_jack": [
+    "Logo: the largest version of the Facebook profile picture (navy badge, blue diamond, silver car).",
+    "8-15 job photos from the Facebook Photos tab, cover photo and posts, including frames from the Mar 2026 'Bang! Biggest job yet... huge family van' video.",
+    "Before/after pairs from the same angle, if he has them (work.html has a ready, commented-out before/after block)."
+  ],
+  "hero_3d": {
+    "files": [
+      "models/car.glb",
+      "models/car-shadow.png",
+      "images/car-hero-poster.webp",
+      "images/car-hero-poster.png"
+    ],
+    "what_it_shows": "A real sports car (badges removed) turning on a glossy showroom floor in the home page hero, with Jack's jobs pinned to the parts they're for. The poster is a still render of the same scene, shown first and kept for reduced motion, data saver or no WebGL.",
+    "source": "Ferrari 458 Italia model as distributed with the three.js examples (examples/models/gltf/ferrari.glb, ferrari_ao.png); original upload: https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6",
+    "author": "vicent091036",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) as credited by three.js. The Sketchfab page itself could not be reached from the build environment, so the licence was confirmed only from secondary sources (three.js credits and projects that redistribute it). Check the Sketchfab page before launch.",
+    "changes": "Prancing-horse badges (bonnet shield, front grille, rear), wing shields, wheel-centre caps, steering-wheel badge and the coachbuilder's side scripts removed; dressed at load (car3d.js) to look like the blue 488 Spider the client sent: bright metallic blue paint, dark wheels, yellow brake calipers (added as simple shapes, since the model has none) and a darkened interior; the floor reflection is the car mirrored and faded, lit by a dark studio with softbox reflections and real cast shadows; car-shadow.png is the model's own ferrari_ao.png inverted for use as an alpha map; Draco swapped for meshopt (1.7 MB Draco to 2.3 MB meshopt, which three.js decodes without a WASM decoder). The marque is not named anywhere on the page except this credit.",
+    "credit_line": "In the index.html footer credits (the car only appears on the home page)."
+  },
+  "vendor": {
+    "files": "vendor/three/*",
+    "what": "three.js r180 (core, GLTFLoader, meshopt decoder), self-hosted so no CDN is needed",
+    "licence": "MIT (vendor/three/LICENSE.txt)"
+  }
+}
